@@ -120,7 +120,7 @@ Open Satark in Chrome on Android and choose **Add to Home screen**. It then appe
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                            # 110 tests
+pytest                            # 111 tests
 python scripts/evaluate.py --data data/blind2.jsonl   # precision, recall, disguises
 python scripts/eval_victims.py    # the real alerts set
 python scripts/redteam.py --data data/blind2.jsonl --families space_inside synonym2
