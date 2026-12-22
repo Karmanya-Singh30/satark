@@ -1,0 +1,101 @@
+# <line index in data/handwritten.jsonl, from 0>|code=exact words from that message|...
+# Hand-labelled. scripts/build_finetune.py fails if a quote is not in its message.
+0|account_threat=account will be blocked|kyc_update=incomplete KYC|click_bait=Update PAN now at|urgency=blocked today
+1|account_threat=access is suspended|click_bait=Re-activate by verifying your details here|urgency=within 2 hours
+2|account_threat=temporarily blocked|credential_request=share the OTP
+3|kyc_update=KYC has expired|account_threat=account will be frozen|urgency=in 24 hrs|click_bait=Click bit.ly/kyc-upd8
+4|account_threat=access is restricted|kyc_update=link your Aadhaar with account|urgency=deactivated tonight
+5|kyc_update=PAN not linked|account_threat=Account will be closed|urgency=closed today
+6|kyc_update=KYC is pending|account_threat=Wallet will be suspended
+7|account_threat=account is on hold|control_app=Download PNB KYC.apk
+8|credential_request=entering card number, expiry and CVV|click_bait=Verify your identity
+9|account_threat=account has been blocked|credential_request=registered mobile OTP
+10|account_threat=khata aaj band ho jayega|kyc_update=KYC update karne|click_bait=is link pe click kare
+11|account_threat=card block ho gaya hai|credential_request=OTP bataye
+12|account_threat=खाता आज बंद कर दिया जाएगा|kyc_update=केवाईसी अपडेट|click_bait=लिंक पर क्लिक करें
+13|account_threat=खाता ब्लॉक हो गया है|credential_request=अपना ओटीपी हमारे अधिकारी को बताएं
+14|authority_claim=as per RBI guidelines|account_threat=account is debit-frozen|kyc_update=complete video KYC
+15|account_threat=acc0unt will be bl0cked|kyc_update=update PAN kyc now
+16|account_threat=UPI ID will be disabled|urgency=within 24 hours|click_bait=Re-register at
+17|authority_claim=TRAI notice|account_threat=number will be disconnected|urgency=in 2 hours
+18|kyc_update=eKYC is incomplete|account_threat=number will be blocked|urgency=blocked today
+19|authority_claim=Department of Telecom|account_threat=number will be suspended|secrecy=Stay on the line
+20|authority_claim=TRAI ki taraf se|account_threat=mobile number 2 ghante me band ho jayega
+21|electricity=electricity connection will be cut tonight|urgency=officer 9123400005 immediately
+22|electricity=Power supply to your home will be disconnected|payment_request=Pay pending amount
+23|electricity=bijli connection aaj raat 10 baje kat diya jayega|urgency=Turant 9123400006
+24|electricity=बिजली कनेक्शन आज रात 9:30 बजे काट दिया जाएगा|urgency=तुरंत बिजली अधिकारी
+25|account_threat=connection will be stopped today|kyc_update=KYC is pending|control_app=Download the update app|payment_request=pay Rs 10
+26|authority_claim=Inspector Sharma from Mumbai Cyber Crime|legal_threat=under digital arrest|secrecy=Do not disconnect the video call
+27|courier=parcel in your name to Taiwan has been seized|authority_claim=Connect to Mumbai police|legal_threat=contains 5 passports and MDMA
+28|authority_claim=CBI officer here|legal_threat=money laundering case|payment_request=Transfer your funds|secrecy=Keep this confidential
+29|legal_threat=Non-bailable arrest warrant|authority_claim=by the Supreme Court|urgency=within 1 hour
+30|authority_claim=Narcotics Control Bureau|legal_threat=illegal items found|secrecy=Do not tell anyone|courier=courier booked with your ID
+31|authority_claim=Delhi Police se bol raha hu|legal_threat=FIR darj hui hai|secrecy=kisi ko mat batana
+32|legal_threat=डिजिटल अरेस्ट किया जा रहा है|secrecy=किसी को न बताएं
+33|authority_claim=Customs department|courier=international parcel is held|payment_request=Pay customs clearance charges|legal_threat=legal action will be taken
+34|authority_claim=Income Tax officer|payment_request=Pay penalty today|legal_threat=to avoid arrest
+35|courier=package could not be delivered|urgency=within 12 hours
+36|courier=parcel is on hold|payment_request=Pay redelivery fee
+37|courier=shipment pending|payment_request=Pay Rs 99
+38|courier=address is invalid|payment_request=pay Rs 12 handling charge
+39|courier=courier address galat|payment_request=Rs 10 shulk bhare
+40|prize_bait=won Rs 25 lakh|payment_request=Pay registration fee
+41|prize_bait=lucky winner of a Tata Safari|payment_request=Pay Rs 6,500 GST
+42|prize_bait=reward points worth Rs 7,850|control_app=installing SBI Rewards.apk|urgency=expire today
+43|prize_bait=received a cashback of Rs 2,000|upi_receive_trick=To receive the money, enter your UPI PIN
+44|prize_bait=selected for a free iPhone 16|click_bait=Claim at amazon-gift-claim.online|urgency=before midnight
+45|prize_bait=KBC lottery me 25 lakh jeete|payment_request=processing fee Rs 12,500 jama kare
+46|prize_bait=25 लाख की लॉटरी जीती है|payment_request=शुल्क जमा करें
+47|prize_bait=reward points of Rs 8,450|urgency=will lapse today|click_bait=Convert to cash now
+48|prize_bait=won a Royal Enfield bike|payment_request=Send Rs 3,999 delivery charges
+49|refund_trick=sent Rs 5,000 by mistake|upi_receive_trick=enter your PIN to accept
+50|upi_receive_trick=Scan this QR code to receive your refund
+51|upi_receive_trick=enter UPI PIN to get the money
+52|upi_receive_trick=apna UPI PIN dale
+53|authority_claim=Army officer here|payment_request=send Rs 1 to verify
+54|control_app=install AnyDesk|credential_request=share the 9-digit code
+55|control_app=Download QuickSupport app
+56|control_app=Install the BSES Bill Update.apk
+57|control_app=open the file wedding_card.apk
+58|control_app=TeamViewer app download karo
+59|task_job=daily by liking YouTube videos
+60|task_job=Rs 150 per review
+61|task_job=selected for a data entry job|payment_request=Pay registration fee
+62|task_job=VIP tasks give 40% commission|investment=invest Rs 1,000 and get Rs 1,300 back
+63|task_job=videos like karna hai
+64|task_job=सिर्फ वीडियो लाइक करने हैं
+65|task_job=Salary Rs 2,000 to 6,000 per day
+66|stock_tips=VIP stock tips group|investment=guaranteed returns of 30% monthly
+67|investment=Double your money in 15 days
+68|investment=IPO allotment guaranteed|payment_request=Transfer funds to the account below
+69|investment=30 din me paisa double
+70|investment=Earn 5% daily returns|payment_request=Minimum deposit Rs 10,000
+71|family_emergency=this is my new number|payment_request=please send to this UPI|urgency=Rs 15,000 urgently
+72|family_emergency=Papa this is my new number|payment_request=Please transfer 20000 now|secrecy=don't call, I can't talk
+73|family_emergency=Bhaiya mera naya number|payment_request=10,000 bhej do|urgency=Bahut urgent hai
+74|family_emergency=your son met with an accident|payment_request=Send Rs 50,000 immediately
+75|tax_refund=Income Tax Refund of Rs 15,490 approved|credential_request=Verify your account number
+76|govt_scheme=Under PM Yojana you are eligible|credential_request=your Aadhaar and bank details
+77|prize_bait=Free recharge of Rs 299|click_bait=Click now
+78|credential_request=Share your UAN password and OTP|authority_claim=with the EPFO officer
+79|legal_threat=avoid court case|payment_request=Pay now
+80|account_threat=FASTag will be blacklisted|click_bait=Recharge via the link|urgency=blacklisted today
+81|loan_bait=pre-approved without documents|payment_request=processing fee to get disbursal
+82|account_threat=Netflix payment failed|click_bait=Update your card details|urgency=within 24 hours
+83|click_bait=click the link to keep it free
+84|account_threat=Aadhaar is suspended|authority_claim=Call UIDAI officer|legal_threat=avoid legal action
+85|account_threat=to avoid deletion|click_bait=verify your Instagram account
+86|govt_scheme=PM Kisan ki agli kist|credential_request=aadhaar aur bank detail bhare|urgency=last date aaj hai
+87|tax_refund=आयकर रिफंड स्वीकृत हुआ है|credential_request=बैंक विवरण और ओटीपी भेजें
+88|sextortion=we will send it to your contacts|payment_request=Pay Rs 30,000
+89|credential_request=Share the OTP you receive|account_threat=account is under review
+90|govt_scheme=your LIC policy has matured|payment_request=Pay a release fee
+91|credential_request=Tell me the 20-digit number on your new SIM card
+92|electricity=Your meter will be removed today
+93|prize_bait=get 90% off on iPhone|payment_request=Pay booking amount via UPI
+94|legal_threat=linked to illegal transactions|payment_request=Transfer all your balance|authority_claim=safe RBI account
+95|courier=Your parcel contains illegal drugs|legal_threat=Aadhaar number has been flagged|authority_claim=talk to the customs officer
+96|fake_purchase=If not done by you, call 9123400011
+97|credential_request=sharing the OTP and card expiry date
+98|prize_bait=won a Rs 1 crore lottery|credential_request=address and bank details
