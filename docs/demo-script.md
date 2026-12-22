@@ -15,25 +15,35 @@ Before recording:
 
 ---
 
-**0:00 to 0:15. The problem**
+**0:00 to 0:07. The problem**
 
 [A WhatsApp chat on the phone with the message "Dear Consumer, your electricity power will be disconnected tonight at 9.30 pm because your previous month bill was not updated. Please contact electricity officer" and a full 10-digit number]
 
-"Every Indian family has seen this message. [Only if true: My parents get one like it every week.] People pay these scammers because the message looks official and it's urgent. And spam filters miss them, because scammers disguise the words."
+"Every Indian family has seen this message. People pay because it looks official and urgent."
 
-**0:15 to 0:40. One tap from WhatsApp**
+**0:07 to 0:25. One tap from WhatsApp** (verdict on screen by 0:15)
 
 [Long-press the message, Share, pick Satark. The result opens: Likely scam, Fake electricity or gas bill.]
 
-"This is Satark. I long-press the message, tap Share, pick Satark, and it's checked. Likely scam: a fake electricity or gas bill. It threatens a power cut tonight and rushes you to act. Every reason points at the exact words."
+"With Satark I tap Share, and it's checked. Likely scam: a fake electricity or gas bill."
+
+**0:25 to 1:00. Down the result page**
+
+[What to do, right under the verdict]
+
+"First, what to do: don't call, check your bill in the official app, and if you already paid, call 1930."
 
 [Scroll to the message and tap a highlighted phrase; the matching reason is outlined.]
 
-**0:40 to 1:00. What to do next**
+"Every reason points at the exact words."
 
-[Show What to do under the verdict, scroll to Reported before, then tap हिंदी]
+[Scroll to Reported before]
 
-"It tells you what to do: don't call, check your bill in the official app, and if you already paid, call 1930. It even shows where a scam worded like this was exposed before, with the date and a link. It drafts the report and a warning for family. And all of it works in Hindi."
+"It shows where a scam worded like this was exposed before, with the date and a link, and it drafts the report and a warning for family."
+
+[Scroll to the top and tap हिंदी]
+
+"And all of it works in Hindi."
 
 **1:00 to 1:25. Disguises**
 
