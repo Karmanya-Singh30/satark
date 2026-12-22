@@ -39,7 +39,7 @@ Before recording:
 
 [Laptop. Click the sample "Disguised KYC". Show the message box.]
 
-"Scammers know about spam filters. This one hides 'account' behind an invisible character, writes 'y0ur' with a zero, and the link uses a Cyrillic 'o' to look like SBI's real site. Satark undoes all of it and still highlights the original words. On one of my two test sets, scams disguised like this were caught 40 to 76 percent of the time without the clean-up step, and 84 to 92 percent with it."
+"Scammers know about spam filters. This one hides 'account' behind an invisible character, writes 'y0ur' with a zero, and the link uses a Cyrillic 'o' to look like SBI's real site. Satark undoes all of it and still highlights the original words. On one of my two test sets, scams disguised like this were caught 40 to 76 percent of the time without the clean-up step, and 84 to 92 percent with it. Those are the tricks it was built to undo."
 
 **1:25 to 1:55. AI that has to show its work**
 
