@@ -52,3 +52,15 @@ def test_small_text_keeps_its_spaces():
     buf = io.BytesIO()
     img.save(buf, "PNG")
     assert "electricity will be cut tonight" in ocr.read_text(buf.getvalue())
+
+
+def test_small_screenshot_scam_is_not_read_as_clear():
+    img = Image.new("RGB", (720, 300), "white")
+    ImageDraw.Draw(img).multiline_text(
+        (36, 40), "Dear consumer your electricity will be cut tonight at 9.30 pm. Call our\n"
+        "officer immediately on 9123400005.", fill="black", font=ImageFont.load_default(size=16))
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    text = ocr.read_text(buf.getvalue())
+    assert "immediately on" in text
+    assert server.checker.check(text).level == "scam"
