@@ -65,15 +65,37 @@ def test_quotes_point_at_the_original_words():
     ("Refund lene ke liye bheji gayi request approve kare aur apna UPI PIN dale", "upi_receive_trick"),
     ("PM Kisan ki agli kist paane ke liye link par apna aadhaar aur bank detail bhare", "kyc_update"),
     ("किस्त पाने के लिए अपना आधार और बैंक विवरण भरें", "kyc_update"),
+    ("Inam paane ke liye apna account details bhare", "kyc_update"),
+    ("Paise wapas pane ke liye apne khate ki jaankari daal do", "kyc_update"),
+    ("रिफंड लेने के लिए अपने खाते की डिटेल्स दर्ज करें", "kyc_update"),
+    ("Inam wapas lene ke liye bheji gayi request approve kare aur apna UPI PIN dale", "upi_receive_trick"),
 ])
 def test_hinglish_pin_and_details(text, code):
     assert code in {h.code for h in find_tactics(fold(text))[0]}
 
 
+# Each near copy changes one element of a positive above.
+# The UPI copies are long on purpose: the older short-gap pattern has no verb check.
 @pytest.mark.parametrize("text", [
-    "Paise aane ke liye kabhi UPI PIN nahi dalna padta",
-    "Apna aadhaar aur bank detail kisi ko na bataye",
-    "Bank detail kabhi phone par mat bharo",
+    "Refund lene ke liye bheji gayi request approve kare aur apna UPI PIN mat dale",
+    "Refund lene ke liye bheji gayi request approve kare aur apna UPI PIN dale mat",
+    "Refund lene ke liye bheji gayi request approve kare bina apna UPI PIN dale",
+    "PM Kisan ki agli kist dekhne ke liye link par apna aadhaar aur bank detail bhare",
+    "PM Kisan ki agli kist paane ke liye link par apna aadhaar aur bank number bhare",
+    "PM Kisan ki agli kist paane ke liye bina link par apna aadhaar aur bank detail bhare",
+    "PM Kisan ki agli kist paane ke liye link par apna aadhaar aur bank detail bhare mat",
+    "Inam paane ke liye apna account details bharo na",
+    "किस्त देखने के लिए अपना आधार और बैंक विवरण भरें",
+    "किस्त पाने के लिए बिना अपना आधार और बैंक विवरण भरें",
+    "किस्त पाने के लिए नहीं अपना आधार और बैंक विवरण भरें",
+    "किस्त पाने के लिए अपना आधार और बैंक विवरण भरें मत",
+    "किस्त पाने के लिए अपना आधार और बैंक विवरण भरोसा",
+    "ITR status dekhne ke liye incometax.gov.in par PAN number dale",
+    "Bank me registered mobile number dale",
+    "Kisi link par bank detail bhare to paisa ja sakta hai",
+    "Bank detail bharo mat",
+    "शाखा के फॉर्म में पैन नंबर भरें",
+    "Refund paane ke liye bank detail kabhi mat bharo",
 ])
 def test_hinglish_warnings_stay_quiet(text):
     assert not {"upi_receive_trick", "kyc_update"} & {h.code for h in find_tactics(fold(text))[0]}
