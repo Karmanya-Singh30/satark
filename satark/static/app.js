@@ -76,10 +76,41 @@ const SAMPLES = {
   otp: { sender: "AX-HDFCBK-T", message: "483920 is your OTP for login to HDFC Bank NetBanking. Valid for 5 mins. Do not share this OTP with anyone. HDFC Bank never asks for OTP. -HDFC Bank" },
 };
 
-const ICONS = {
-  scam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v6"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',
-  careful: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor"/></svg>',
-  clear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg>',
+const SIGNS = {
+  scam: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 2h18l13 13v18L33 46H15L2 33V15z" fill="currentColor"/><path d="M21 11h6v17h-6zm0 21h6v6h-6z" fill="#a3161f"/></svg>',
+  careful: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 47 44H1z" fill="#7a4b00"/><path d="M21 17h6v14h-6zm0 18h6v5h-6z" fill="#fff0c7"/></svg>',
+  clear: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="4"/><path d="M21 21h6v16h-6zm0-10h6v6h-6z" fill="currentColor"/></svg>',
+};
+
+/* Strings added by the accessible redesign. */
+Object.assign(T.en, {
+  egCaption: "Example: mark 1 scares you, mark 2 rushes you.",
+  senderHint: "For example VM-SBIBNK or a phone number.",
+  helpH: "Already lost money?", helpP: "Call the cyber-crime helpline now.", call: "Call 1930",
+  again: "Check another message", subClear: "This does not prove the message is safe.",
+  todo: "What to do now", listen: "Listen", stopListen: "Stop listening",
+  paidH: "Already paid, or shared an OTP or PIN?",
+  paidP: "Call 1930 right away and also call your bank. You can report it at cybercrime.gov.in.",
+  more: "Also", why: "Why Satark says this", whyClear: "The message",
+  from: "From", unknownSender: "Unknown sender", checking: "Checking the message",
+  whatsapp: "Send on WhatsApp", copyFail: "Could not copy. Press and hold the text to copy it.",
+});
+Object.assign(T.hi, {
+  egCaption: "नमूना: निशान 1 डराता है, निशान 2 जल्दी करवाता है।",
+  senderHint: "जैसे VM-SBIBNK या कोई फ़ोन नंबर।",
+  helpH: "क्या पैसे जा चुके हैं?", helpP: "साइबर अपराध हेल्पलाइन पर अभी फ़ोन करें।", call: "1930 पर फ़ोन करें",
+  again: "दूसरा संदेश जाँचें", subClear: "इससे यह साबित नहीं होता कि संदेश सुरक्षित है।",
+  todo: "अब क्या करें", listen: "सुनें", stopListen: "सुनना बंद करें",
+  paidH: "क्या पैसे भेज दिए, या ओटीपी/पिन बता दिया?",
+  paidP: "तुरंत 1930 पर फ़ोन करें और अपने बैंक को भी बताएँ। cybercrime.gov.in पर शिकायत दर्ज कर सकते हैं।",
+  more: "साथ ही", why: "Satark ऐसा क्यों कहता है", whyClear: "संदेश",
+  from: "भेजने वाला", unknownSender: "अनजान भेजने वाला", checking: "संदेश जाँचा जा रहा है",
+  whatsapp: "व्हाट्सऐप पर भेजें", copyFail: "कॉपी नहीं हो पाया। लिखे हुए को दबाकर रखें और कॉपी करें।",
+});
+
+const EXAMPLE = {
+  en: [["Your "], ["power", 1], [" "], ["will be cut", 1], [" "], ["tonight", 2], [". Call 9123400005."]],
+  hi: [["आपकी", 1], [" "], ["बिजली काट दी जाएगी", 1], [", "], ["आज", 2], [" "], ["रात ही", 2], ["। 9123400005 पर फ़ोन करें।"]],
 };
 
 let lang = localStorage.getItem("satark-lang") || "en";
@@ -95,6 +126,14 @@ function applyLang() {
     if (typeof v === "string") el.textContent = v;
   });
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  const seenN = new Set();
+  $("#eg-text").replaceChildren(...EXAMPLE[lang === "hi" ? "hi" : "en"].map(([text, n]) => {
+    if (!n) return document.createTextNode(text);
+    const m = el("mark", {}, text);
+    if (!seenN.has(n)) { seenN.add(n); m.dataset.n = n; }
+    return m;
+  }));
+  stopSpeech();
   if (last) render(last);
 }
 
@@ -117,6 +156,7 @@ function highlighted(message, evidence) {
     }
   });
   const frag = document.createDocumentFragment();
+  const numbered = new Set();
   let k = 0;
   while (k < n) {
     const key = owners[k].join(",");
@@ -127,6 +167,9 @@ function highlighted(message, evidence) {
       const first = evidence[owners[k][0]];
       const titles = [...new Set(owners[k].map((i) => title(evidence[i])))].join("; ");
       const m = el("mark", { class: `k-${first.kind}`, title: titles, "data-ev": key, tabindex: "0" }, piece);
+      const fresh = owners[k].filter((i) => !numbered.has(i));
+      fresh.forEach((i) => numbered.add(i));
+      if (fresh.length) m.dataset.n = fresh.map((i) => i + 1).join(" ");
       frag.append(m);
     } else {
       frag.append(document.createTextNode(piece));
@@ -158,15 +201,73 @@ function link(out, visible) {
   rows.forEach((r) => r.addEventListener("click", () => activate([r.dataset.i])));
 }
 
+/* "1930" is the one number people must not miss. */
+function with1930(node, text) {
+  node.textContent = "";
+  String(text).split(/(1930)/).forEach((part) => {
+    if (part) node.append(part === "1930" ? el("span", { class: "nowrap zero1930" }, part) : document.createTextNode(part));
+  });
+  return node;
+}
+
+/* Read the verdict aloud, only with a voice that runs on this device. */
+function localVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  return speechSynthesis.getVoices().find((v) => v.localService && v.lang.toLowerCase().startsWith(lang)) || null;
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+function setupListen(button, text) {
+  const show = () => { button.hidden = !localVoice(); };
+  show();
+  if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", show, { once: true });
+  let speaking = false;
+  const label = () => { button.textContent = t(speaking ? "stopListen" : "listen"); };
+  label();
+  button.addEventListener("click", () => {
+    speechSynthesis.cancel();
+    speaking = !speaking;
+    if (speaking) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = localVoice();
+      u.lang = lang === "hi" ? "hi-IN" : "en-IN";
+      u.onend = u.onerror = () => { speaking = false; label(); };
+      speechSynthesis.speak(u);
+    }
+    label();
+  });
+}
+
+function showView(result) {
+  $("#home").hidden = result;
+  $("#result").hidden = !result;
+}
+
+function goHome() {
+  last = null;
+  stopSpeech();
+  $("#output").replaceChildren();
+  showView(false);
+  window.scrollTo(0, 0);
+  $("#h-check").focus();
+}
+
+/* Only after a finished check: never from a re-render on language change. */
+function revealResult() {
+  window.scrollTo(0, 0);
+  $(".verdict-label").focus({ preventScroll: true });
+}
+
 function render(v) {
   last = v;
   const out = $("#output");
   out.replaceChildren($("#tpl-result").content.cloneNode(true));
   out.className = `level-${v.level}`;
-  out.hidden = false;
-  $("#empty").hidden = true;
-
-  $(".verdict-icon", out).innerHTML = ICONS[v.level];
+  showView(true);
+  $(".verdict-icon", out).innerHTML = SIGNS[v.level];
   $(".verdict-label", out).textContent = lang === "hi" ? v.label_hi : v.label;
   const fam = lang === "hi" ? v.family_hi : v.family;
   $(".verdict-family", out).textContent = fam || "";
@@ -178,12 +279,21 @@ function render(v) {
     // No warning: don't show a half-full risk bar next to "No scam signs found".
     $(".meter", out).hidden = true;
     $(".meter-text", out).hidden = true;
-    if (v.evidence.length) $(".why-h", out).dataset.i18n = "minor";
+    $(".why-h", out).dataset.i18n = v.evidence.length ? "minor" : "whyClear";
+    $(".verdict-sub", out).hidden = false;
+    $(".paid", out).hidden = true;
   }
+  $(".back", out).addEventListener("click", goHome);
   const note = lang === "hi" && v.disagreement_hi ? v.disagreement_hi : v.disagreement;
   if (note) { $(".note", out).textContent = note; $(".note", out).hidden = false; }
 
   $(".message-view", out).append(highlighted(v.message, v.evidence));
+  const from = $(".from", out);
+  from.textContent = v.sender ? `${t("from")} ${v.sender}` : t("unknownSender");
+  // A reason with no words to mark (the sender, for one) gets its number here.
+  v.evidence.forEach((ev, i) => {
+    if (!(ev.spans || []).length) from.append(el("span", { class: "num" }, String(i + 1)));
+  });
 
   const list = $(".evidence", out);
   if (!v.evidence.length) list.append(el("li", {}, t("noSigns")));
@@ -191,16 +301,18 @@ function render(v) {
     const li = el("li", { "data-i": String(i) });
     const title = el("div", { class: "ev-title" }, lang === "hi" && ev.title_hi ? ev.title_hi : ev.title);
     title.append(el("span", { class: "ev-source" }, (T[lang].src[ev.source] || ev.source)));
-    li.append(title);
+    const body = el("div");
+    body.append(title);
+    li.append(el("span", { class: "num" }, String(i + 1)), body);
     const why = lang === "hi" && ev.why_hi ? ev.why_hi : ev.why;
-    li.append(el("p", { class: "ev-why" }, why));
+    body.append(el("p", { class: "ev-why" }, why));
     if (ev.quotes && ev.quotes.length && ev.kind !== "link") {
       const q = el("p", { class: "ev-quote" });
       ev.quotes.slice(0, 3).forEach((text, i) => {
         if (i) q.append(document.createTextNode(", "));
         q.append(el("q", {}, text.length > 90 ? text.slice(0, 88) + "…" : text));
       });
-      li.append(q);
+      body.append(q);
     }
     list.append(li);
   });
@@ -234,8 +346,14 @@ function render(v) {
   rt.hidden = v.level === "clear";
   $(".rt-run", out).addEventListener("click", () => fool(v.message, rt));
 
+  const [first, ...rest] = lang === "hi" ? v.actions_hi : v.actions;
+  with1930($(".first-action", out), first || "");
   const acts = $(".actions", out);
-  (lang === "hi" ? v.actions_hi : v.actions).forEach((a) => acts.append(el("li", {}, a)));
+  // The "already paid" box already says to call 1930.
+  rest.filter((a) => v.level === "clear" || !a.includes("1930"))
+    .forEach((a) => acts.append(with1930(el("li"), a)));
+  $(".also", out).hidden = !acts.children.length;
+  setupListen($(".listen", out), [$(".verdict-label", out).textContent, fam, first].filter(Boolean).join(". "));
 
   const warn = lang === "hi" ? v.family_warning_hi : v.family_warning;
   $(".warn-text", out).textContent = warn;
@@ -273,7 +391,10 @@ async function checkImage(blob) {
   err.hidden = true;
   const btn = $("#submit");
   btn.disabled = true;
+  const typed = $("#message").value;
+  showView(false);
   $("#message").value = t("reading");
+  $("#status").textContent = t("reading");
   const spin = setTimeout(() => btn.classList.add("busy"), 200);
   try {
     const form = new FormData();
@@ -282,12 +403,17 @@ async function checkImage(blob) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "failed");
     $("#message").value = data.message;
+    $("#sender").value = "";
     render(data);
+    revealResult();
   } catch (e) {
-    $("#message").value = "";
+    $("#message").value = typed;
     err.textContent = e.message && e.message !== "failed" && !e.message.includes("fetch") ? e.message : t("failed");
     err.hidden = false;
+    showView(false);
+    err.scrollIntoView({ block: "center" });
   } finally {
+    $("#status").textContent = "";
     clearTimeout(spin);
     btn.classList.remove("busy");
     btn.disabled = false;
@@ -326,20 +452,26 @@ async function check() {
   err.hidden = true;
   const btn = $("#submit");
   btn.disabled = true;
+  stopSpeech();
+  $("#status").textContent = t("checking");
   const spin = setTimeout(() => btn.classList.add("busy"), 200);
+  const sender = $("#sender").value.trim();
   try {
     const res = await fetch("/api/check", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, sender: $("#sender").value.trim() || null, use_ai: $("#use-ai").checked }),
+      body: JSON.stringify({ message, sender: sender || null, use_ai: $("#use-ai").checked }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "failed");
-    render(data);
-    if (window.matchMedia("(max-width: 900px)").matches) $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
+    render({ ...data, sender });
+    revealResult();
   } catch (e) {
     err.textContent = e.message && e.message !== "failed" && !e.message.includes("fetch") ? e.message : t("failed");
     err.hidden = false;
+    showView(false);
+    err.scrollIntoView({ block: "center" });
   } finally {
+    $("#status").textContent = "";
     clearTimeout(spin);
     btn.classList.remove("busy");
     btn.disabled = false;
@@ -353,6 +485,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
     lang = b.dataset.lang; localStorage.setItem("satark-lang", lang); applyLang();
   }));
+  const setSize = (size) => {
+    document.documentElement.dataset.size = size;
+    document.querySelectorAll(".sizes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.size === size)));
+  };
+  setSize(localStorage.getItem("satark-size") || "0");
+  document.querySelectorAll(".sizes button").forEach((b) => b.addEventListener("click", () => {
+    localStorage.setItem("satark-size", b.dataset.size); setSize(b.dataset.size);
+  }));
   document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
     const s = SAMPLES[b.dataset.sample];
     $("#message").value = s.message; $("#sender").value = s.sender; check();
@@ -361,8 +501,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     const btn = e.target.closest(".copy");
     if (!btn || !last) return;
     const text = btn.dataset.copy === "warn" ? (lang === "hi" ? last.family_warning_hi : last.family_warning) : last.report_text;
-    try { await navigator.clipboard.writeText(text); } catch { /* clipboard blocked: the text is still selectable */ }
-    btn.textContent = t("copied");
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch { ok = false; }
+    btn.textContent = t(ok ? "copied" : "copy");
+    $("#status").textContent = t(ok ? "copied" : "copyFail");
     setTimeout(() => { btn.textContent = t("copy"); }, 1500);
   });
 

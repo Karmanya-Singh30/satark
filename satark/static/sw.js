@@ -1,5 +1,5 @@
 // Keeps the app shell available offline. Checks always go to the Satark server.
-const CACHE = "satark-v3";
+const CACHE = "satark-v4";
 const SHELL = ["/", "/static/app.css", "/static/app.js", "/static/icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
