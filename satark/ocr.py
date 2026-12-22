@@ -42,8 +42,8 @@ def read_text(image_bytes: bytes) -> str:
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     if max(img.size) > 2200:  # phone screenshots are large; this keeps OCR under a second or two
         img.thumbnail((2200, 2200))
-    # Small pictures lose spaces and words unless enlarged first. From about 1000 px wide,
-    # enlarging reads worse, so wider pictures are left alone.
+    # Small pictures lose spaces and words unless enlarged first. With a longer side of about
+    # 1000 px or more, enlarging reads worse, so those are left alone.
     elif max(img.size) < 900:
         img = img.resize((img.width * 2, img.height * 2), Image.LANCZOS)
     import numpy as np

@@ -53,6 +53,7 @@ def test_small_text_keeps_its_spaces():
     img.save(buf, "PNG")
     assert "electricity will be cut tonight" in ocr.read_text(buf.getvalue())
 
+
 def test_small_screenshot_scam_is_not_read_as_clear():
     img = Image.new("RGB", (720, 300), "white")
     ImageDraw.Draw(img).multiline_text(
