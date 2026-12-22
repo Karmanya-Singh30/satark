@@ -2,6 +2,8 @@
 
 **Check a message before you act on it.** Satark reads a suspicious SMS or WhatsApp message, finds the scam tricks in it, highlights the exact words, and tells you what to do next, in English and Hindi. It runs offline on an ordinary laptop; using it from a phone needs a copy hosted over HTTPS.
 
+**Try it:** https://satark-eas5.onrender.com (free host, so the first load can take about a minute; what you paste or upload is sent to that server).
+
 ![Satark flagging a fake electricity bill SMS, with the risky phrases highlighted](docs/screenshot.png)
 
 *Satark* (सतर्क) means "alert" in Hindi.

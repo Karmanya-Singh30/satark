@@ -20,8 +20,8 @@ AI + Cybersecurity
 
 - Code: https://github.com/Karmanya-Singh30/satark
 - Demo video: TODO (YouTube link)
-- Try it: TODO (Render link, if you deploy it)
-- The free host sleeps: the first load can take about a minute. Pasted text is quick; a screenshot takes about 30 seconds or more.
+- Try it: https://satark-eas5.onrender.com
+- The free host sleeps: the first load can take about a minute. Pasted text is quick; the first screenshot can take about 30 seconds, later ones about 10. On the hosted copy, what you paste or upload is sent to that server.
 
 ---
 
