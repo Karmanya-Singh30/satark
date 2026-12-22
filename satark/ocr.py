@@ -17,7 +17,9 @@ _TIME = re.compile(r"^\s*\d{1,2}[:.]\d{2}\s*(?:am|pm)?\s*[✓✔]*\s*$", re.I)
 @lru_cache(maxsize=1)
 def _engine():
     from rapidocr_onnxruntime import RapidOCR  # imported lazily: optional dependency
-    return RapidOCR()
+    # Low-memory settings: the defaults peak near 500 MB and crashed a 512 MB host.
+    # One thread: extra threads thrash a fractional-CPU host (125 s vs 25 s per screenshot).
+    return RapidOCR(max_side_len=1280, rec_batch_num=1, use_cls=False, intra_op_num_threads=1)
 
 
 def available() -> bool:

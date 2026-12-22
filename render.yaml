@@ -4,9 +4,17 @@ services:
     name: satark
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
+    # The OCR package asks for desktop OpenCV, which needs system libraries a server lacks.
+    buildCommand: pip install -r requirements.txt && pip uninstall -y opencv-python && pip install --force-reinstall --no-deps opencv-python-headless
     startCommand: uvicorn satark.server:app --host 0.0.0.0 --port $PORT
     envVars:
+      # Stops glibc holding freed memory; without these a screenshot upload exceeds 512 MB.
+      - key: MALLOC_ARENA_MAX
+        value: "1"
+      - key: MALLOC_TRIM_THRESHOLD_
+        value: "65536"
+      - key: MALLOC_MMAP_THRESHOLD_
+        value: "65536"
       - key: SATARK_LOCAL_AI
         value: "off"
       - key: PYTHON_VERSION
