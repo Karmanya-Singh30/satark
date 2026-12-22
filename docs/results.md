@@ -1,10 +1,10 @@
 # Satark: full results
 
-Every number here is reproduced by the script named next to it. The README has the short version.
+Every number here is reproduced by the script named next to it, except where a section says otherwise. The README has the short version.
 
 ## Results
 
-Every test message is quoted word for word on a public page: news reports, police and government advisories, bank warnings and fact-checks. None is used for training. The scripts named below reproduce every number.
+Every test message is quoted word for word on a public page: news reports, police and government advisories, bank warnings and fact-checks. None is used for training. The scripts named below reproduce the numbers, except in the fine-tuning section.
 
 **Real scam alerts collected last** (`data/victims.jsonl`, `evaluation-victims.md`). After everything else was built, 17 scam messages were gathered from police, bank and PIB Fact Check alerts that quote the exact text and say people were targeted or lost money (one cost a tribunal employee ₹25,515, another a chartered accountant ₹9.16 lakh). Satark flagged **17 of 17**. Most reuse templates already in the earlier sets; of the 7 that don't, it flagged 7, and of the 4 unlike anything earlier, 4. This set has no genuine messages, so it shows catches, not false alarms.
 
@@ -91,5 +91,33 @@ Each repair was general (for example, fixing misspelt key words), not a list of 
 - The sets are small (45 blind scams, 17 real alerts) and almost all English, because public pages rarely quote Hindi scam texts word for word.
 - Blind set 2 was the main set for the red-team work, and the development and blind sets are in the "Reported before" index, so none of them is blind any more. The real alerts set is the only one collected after the last change.
 - The text model is trained only on `data/handwritten.jsonl`: 188 messages written for this project, plus rewritten copies made by the attacker's first set of edit styles. Phone numbers, links, UPI IDs and amounts become placeholders before it learns. I wrote the corpus because the best-known public set, the UCI SMS Spam Collection, is general promotional spam rather than Indian scams, and the dataset sites couldn't be reached from the build environment.
-- The local AI's numbers come from one run of one small model. Another model, or another run, can differ.
+- The local AI's numbers come from one run per model, both small. Another model, or another run, can differ.
 
+## Fine-tuning trial with Adaption: no model trained
+
+The aim was to fine-tune `Qwen3.5-0.8B` on [Adaption](https://adaptionlabs.ai) and use it in place of `qwen2.5:3b` if it missed fewer scams without raising more false alarms. It did not get that far, so there are no fine-tuned results and the default is still `qwen2.5:3b`.
+
+**What stopped it.** `scripts/build_finetune.py` builds 188 training rows from `data/handwritten.jsonl`; Adaption's training for that model asks for at least 1,000. Two dataset-expansion jobs on Adaption returned 995 new rows that could not be used:
+
+| Check on the 995 new rows | Result |
+|---|---|
+| Could not be parsed (no message in the expected place, or a broken answer) | 89 |
+| Duplicates, or too close to a test message | 7 |
+| Rows labelled genuine | 0 (993 scam, 2 suspicious) |
+| Hindi / Hinglish among the 988 left after removing duplicates, by a rough word check | 0 / 2 |
+| Different tactic codes in rows with a readable message, against the app's own 28 | 146, of which 145 are not the app's |
+| Rows with tactics whose codes are all the app's, of the 899 left after both checks | 0 of 892 (7 more list no tactics) |
+| Rows with tactics whose quotes are all found in the message | 888 of 892 |
+
+The likely cause, not tested, is how the data was uploaded: whole chat messages including the system prompt, so the instructions and labels were rewritten along with the messages. This is one trial, not a judgement of the service.
+
+**Starting point measured for the comparison.** Satark with each model on both blind sets (no longer blind), one run at temperature 0:
+
+| Satark with AI (45 scams, 41 genuine) | Scams caught | Genuine messages flagged |
+|---|---:|---:|
+| `qwen2.5:3b` | 44 of 45 | 14 of 41 |
+| `qwen3.5:0.8b`, not fine-tuned | 39 of 45 | 9 of 41 |
+
+The sets hold 1 Hindi and 1 Hinglish scam, and Satark warned on both with either model. They hold no genuine Hindi or Hinglish message, so no false-alarm rate can be given for those languages.
+
+The downloaded Adaption rows are not in this repository. The `qwen3.5:0.8b` run also needed `think: false` added to the Ollama request, which Satark does not send, so `scripts/evaluate.py` alone does not reproduce it.
