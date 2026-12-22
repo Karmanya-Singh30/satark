@@ -74,7 +74,7 @@ Same two sets, same current version, one run at temperature 0 ([set 1](docs/eval
 
 **The local AI (`qwen2.5:3b`) is a trade-off, not an upgrade.** It caught 8 more scams (stock tips, a SIM "upgrade", a free-subscription offer and others) but pushed 13 more genuine messages into a warning: bank KYC, card and mandate alerts, CERT-In advisories and similar official messages. It also raised one already-flagged genuine message to "Likely scam". It threw away 5 of its own 85 quotes because they failed the check, but a quote that passes only proves the words are in the message, not that the AI read them correctly. And since the AI can only raise a score, it can add false alarms and never remove one. A typical answer took 1.5 seconds on a laptop GPU (RTX 4050).
 
-**Limits.** The sets are small and almost all English. The text model is trained only on 188 messages written for this project (`data/handwritten.jsonl`) plus attacker-rewritten copies. With the local AI on, about a third of the genuine test messages got a warning (14 of 41), so it suits someone who would rather check twice than miss a scam. Satark turns it on by itself when Ollama is running; `SATARK_LOCAL_AI=off` turns it off.
+**Limits.** The sets are small and almost all English. The text model is trained only on 188 messages written for this project (`data/handwritten.jsonl`) plus attacker-rewritten copies. With the local AI on, about a third of the genuine test messages got a warning (14 of 41), so it suits someone who would rather check twice than miss a scam. So it is off until you turn it on; `SATARK_LOCAL_AI=off` hides the box on the page.
 
 ## Run it
 
