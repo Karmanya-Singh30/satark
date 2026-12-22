@@ -39,7 +39,7 @@ Before recording:
 
 [Laptop. Click the sample "Disguised KYC". Show the message box.]
 
-"Scammers know about spam filters. This one hides 'account' behind an invisible character, writes 'y0ur' with a zero, and the link uses a Cyrillic 'o' to look like SBI's real site. Satark undoes all of it and still highlights the original words. On a test set, scams disguised like this were caught 40 to 76 percent of the time without the clean-up step, and 84 to 92 percent with it."
+"Scammers know about spam filters. This one hides 'account' behind an invisible character, writes 'y0ur' with a zero, and the link uses a Cyrillic 'o' to look like SBI's real site. Satark undoes all of it and still highlights the original words. On one of my two test sets, scams disguised like this were caught 40 to 76 percent of the time without the clean-up step, and 84 to 92 percent with it."
 
 **1:25 to 1:55. AI that has to show its work**
 
@@ -51,7 +51,7 @@ Before recording:
 
 [Go back to the electricity result. Press Try to fool Satark. The rewrites appear one by one.]
 
-"Here's the part I'm proudest of. Satark attacks itself. Press Try to fool Satark, and its own attacker rewrites the scam the way a scammer would, a word at a time. [Say the line that matches what the screen shows.] Here Satark holds: after four changes it still flags the message. / Here a few changes get through, and Satark tells you so. Hardening cut its success from 95% to between 59 and 68%, and brand-new tricks still usually win."
+"Here's the part I'm proudest of. Satark attacks itself. Press Try to fool Satark, and its own attacker rewrites the scam the way a scammer would, a word at a time. [Say the line that matches what the screen shows.] Here Satark holds: after four changes it still flags the message. / Here a few changes get through, and Satark tells you so. Hardening cut the first attack from 95% to 59%, and brand-new tricks still usually win."
 
 **2:20 to 2:42. Does it work?**
 

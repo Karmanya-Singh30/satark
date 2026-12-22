@@ -48,7 +48,7 @@ Every test message is quoted word for word on a public page (news reports, polic
 - **Now, without the local AI, after fixing what those sets showed** (so no longer blind): 36 of 45 scams caught, 1 of 41 genuine flagged. "Likely scam" was right 23 of 23 times (95% interval 86% to 100%); 9 of 49 messages marked "No scam signs found" were scams.
 - **With the local AI:** 44 of 45 scams caught, but 14 of 41 genuine messages flagged. See the table below.
 - **Disguises:** on blind set 2, the clean-up step lifts catches of disguised scams from 40–76% to 84–92% (on set 1, from 60–65% to 70%).
-- **Red team:** the first attack reworded 95% of caught scams past Satark within 5 edits; after hardening against the styles it was shown, 59% to 68%. Rewording tricks the defence has never seen still win 86% of the time, so the attacker ships inside the app and the advice is to be careful with any message asking for money, codes or an app.
+- **Red team:** the first attack reworded 95% of caught scams past Satark within 5 edits; after hardening, 59%. A second batch of tricks only fell from 73% to 68%. Rewording tricks the defence has never seen still win 86% of the time, so the attacker ships inside the app and the advice is to be careful with any message asking for money, codes or an app.
 
 The first two tables below are without the local AI.
 
