@@ -91,7 +91,7 @@ The sets are small and almost entirely English. The README lists every number, h
 - Every verdict points at the exact words behind it, including inside disguised text.
 - I measured my own AI layer and report that it costs false alarms: quoting the message stops invented evidence, not misreading.
 - A scam checker that attacks itself in front of the user and admits when it loses.
-- 108 automated tests, including one for every bypass and miss found in review, plus page checks for the web app.
+- 109 automated tests, including one for every bypass and miss found in review, plus page checks for the web app.
 
 ## What we learned
 
