@@ -59,3 +59,21 @@ def test_quotes_point_at_the_original_words():
     hit = next(h for h in hits if h.code == "account_threat")
     s, e = hit.spans[0]
     assert msg[s:e] == hit.quotes[0] and "acc0unt" in hit.quotes[0]
+
+
+@pytest.mark.parametrize("text,code", [
+    ("Refund lene ke liye bheji gayi request approve kare aur apna UPI PIN dale", "upi_receive_trick"),
+    ("PM Kisan ki agli kist paane ke liye link par apna aadhaar aur bank detail bhare", "kyc_update"),
+    ("किस्त पाने के लिए अपना आधार और बैंक विवरण भरें", "kyc_update"),
+])
+def test_hinglish_pin_and_details(text, code):
+    assert code in {h.code for h in find_tactics(fold(text))[0]}
+
+
+@pytest.mark.parametrize("text", [
+    "Paise aane ke liye kabhi UPI PIN nahi dalna padta",
+    "Apna aadhaar aur bank detail kisi ko na bataye",
+    "Bank detail kabhi phone par mat bharo",
+])
+def test_hinglish_warnings_stay_quiet(text):
+    assert not {"upi_receive_trick", "kyc_update"} & {h.code for h in find_tactics(fold(text))[0]}
