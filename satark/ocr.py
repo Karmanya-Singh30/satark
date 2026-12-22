@@ -19,7 +19,10 @@ def _engine():
     from rapidocr_onnxruntime import RapidOCR  # imported lazily: optional dependency
     # Low-memory settings: the defaults peak near 500 MB and crashed a 512 MB host.
     # One thread: extra threads thrash a fractional-CPU host (125 s vs 25 s per screenshot).
-    return RapidOCR(max_side_len=1280, rec_batch_num=1, use_cls=False, intra_op_num_threads=1)
+    # det_limit_side_len: the default 736 enlarges a phone screenshot before finding text; 480 is
+    # about 30% faster and read more accurately on the rendered test sets.
+    return RapidOCR(max_side_len=1280, det_limit_side_len=480, rec_batch_num=1, use_cls=False,
+                    intra_op_num_threads=1)
 
 
 def available() -> bool:

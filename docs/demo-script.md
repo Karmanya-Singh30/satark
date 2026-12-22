@@ -1,15 +1,15 @@
 # Demo video script (2 minutes 50 seconds)
 
-Record at 1080p. Use the laptop for the web app and a real Android phone for the share-sheet shot. Speak slowly; the judges watch many videos. Every line below is what you say, and the brackets are what's on screen.
+Record at 1080p. Use the laptop for the web app and a real Android phone for the screenshot share shot. Speak slowly; the judges watch many videos. Every line below is what you say, and the brackets are what's on screen.
 
 Before recording:
 
 - Start Ollama with `qwen2.5:3b` pulled, then `python -m satark.server`. Tick "Ask the local AI for a second opinion" for one test check and confirm "How Satark decided" says the local AI answered. Untick it again: the AI is off by default and only the 1:25 segment uses it.
-- On the phone, open the hosted Satark in Chrome and choose Add to Home screen. Send yourself the electricity message on WhatsApp from another phone.
+- On the phone, open the hosted Satark in Chrome and choose Add to Home screen. Send yourself the electricity message on WhatsApp from another phone. Take a screenshot of that chat once as a practice run, share it to Satark, and check the verdict.
 - Clear the browser's history so the address bar suggestions don't show.
-- The phone share needs the hosted copy over HTTPS (deploy `render.yaml` first). If you don't deploy, record the share shot as copy and paste into the laptop app and drop "one tap" from the voice-over.
-- Open the hosted copy once a minute before recording: Render's free tier sleeps and the first load can take up to a minute.
-- Check that WhatsApp shows Share for a text message on your phone (long-press, then the three-dot menu). If it only offers Copy and Forward, copy the text and paste it into Satark instead, and say "paste" in the voice-over.
+- The phone share needs the hosted copy over HTTPS (deploy `render.yaml` first). If you don't deploy, record this shot as copy and paste into the laptop app and say "paste" in the voice-over.
+- Run one screenshot check on the hosted copy a minute before recording: Render's free tier sleeps, and the first load and first screenshot are slow. Even awake, reading takes several seconds, so cut the wait when you edit.
+- Share a screenshot, not the message text: on the tested Android phone WhatsApp shows no Share for a text message.
 - Use a full phone number in the test message, not a masked one like 98XXXXXX05.
 - Press Try to fool Satark once on the electricity message before recording, so you know whether it holds or gets fooled, and say the matching line ("Satark holds" or "a few changes get through").
 
@@ -21,11 +21,11 @@ Before recording:
 
 "Every Indian family has seen this message. People pay because it looks official and urgent."
 
-**0:07 to 0:25. One tap from WhatsApp** (verdict on screen by 0:15)
+**0:07 to 0:25. Screenshot and share** (verdict on screen by 0:15)
 
-[Long-press the message, Share, pick Satark. The result opens: Likely scam, Fake electricity or gas bill.]
+[Take a screenshot of the chat, tap Share, pick Satark. Cut the reading wait. The result opens: Likely scam, Fake electricity or gas bill.]
 
-"With Satark I tap Share, and it's checked. Likely scam: a fake electricity or gas bill."
+"I take a screenshot and share it to Satark, and it reads it. Likely scam: a fake electricity or gas bill."
 
 **0:25 to 1:00. Down the result page**
 
@@ -79,7 +79,7 @@ Before recording:
 
 ## Shot list
 
-1. Phone: WhatsApp message, share sheet, Satark result, tap a highlight, Reported before, Hindi switch.
+1. Phone: WhatsApp message, screenshot, share sheet, Satark result, tap a highlight, Reported before, Hindi switch.
 2. Laptop: Disguised KYC sample, message box close-up.
 3. Laptop: injection message, "How Satark decided" opened.
 4. Laptop: electricity result, Try to fool Satark running.
