@@ -41,7 +41,7 @@ If the sender's name is known, Satark also checks it: a message claiming to be f
 
 ## How well it works
 
-Every test message is quoted word for word on a public page (news reports, police and government advisories, bank warnings, fact-checks), and none is used for training. The full results, with every script that reproduces them, are in [`docs/results.md`](docs/results.md).
+Every test message is quoted word for word on a public page (news reports, police and government advisories, bank warnings, fact-checks), and none is used for training. The full results, with the scripts that reproduce them (all but the fine-tuning trial), are in [`docs/results.md`](docs/results.md).
 
 - **Real scam alerts, collected last:** 17 messages quoted by police, bank and PIB Fact Check alerts. Satark flagged 17 of 17. 10 of the 17 reuse templates already in earlier sets; of the 7 that don't, it flagged 7. This set has only scams, so it shows catches, not false alarms.
 - **Blind tests, first run:** 28 of 45 scams caught (62%), 5 of 41 genuine messages flagged (12%).
@@ -108,7 +108,7 @@ ollama pull qwen2.5:3b
 python -m satark.server
 ```
 
-Satark finds Ollama on its own and uses it. That catches more scams and raises far more false alarms (see [With the local AI](#with-the-local-ai)); start the server with `SATARK_LOCAL_AI=off` to leave it off. Any chat model works: set `SATARK_LLM_MODEL` (for example `qwen2.5:7b`), and `SATARK_LLM_TIMEOUT` in seconds (default 25). Without Ollama, Satark runs on its rules and text model, and says so under "How Satark decided".
+Satark finds Ollama on its own and uses it. That catches more scams and raises far more false alarms (see [With the local AI](#with-the-local-ai)); start the server with `SATARK_LOCAL_AI=off` to leave it off. Other chat models can be used (a "thinking" model may need thinking turned off, which Satark does not do): set `SATARK_LLM_MODEL` (for example `qwen2.5:7b`), and `SATARK_LLM_TIMEOUT` in seconds (default 25). Without Ollama, Satark runs on its rules and text model, and says so under "How Satark decided".
 
 ### On your phone
 
@@ -158,6 +158,7 @@ python scripts/train.py           # retrain the text model and the fusion weight
 - `data/handwritten.jsonl`: training corpus written for this project. All phone numbers, UPI IDs and links in it are made up.
 - `data/realworld.jsonl` (development), `data/blind.jsonl` and `data/blind2.jsonl` (blind sets): test messages with the page each was quoted from and its date. Phone numbers and UPI IDs are partly masked.
 - `data/victims.jsonl`: 17 scam messages quoted in police, bank and fact-check alerts, collected last.
+- We tried [Adaption](https://adaptionlabs.ai)'s dataset expansion to get enough rows to fine-tune a small model. The rows were not usable, so no model was fine-tuned ([details](docs/results.md#fine-tuning-trial-with-adaption-no-model-trained)).
 
 ## What was built during ForgeHacks
 
