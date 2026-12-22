@@ -69,6 +69,8 @@ def test_quotes_point_at_the_original_words():
     ("Paise wapas pane ke liye apne khate ki jaankari daal do", "kyc_update"),
     ("रिफंड लेने के लिए अपने खाते की डिटेल्स दर्ज करें", "kyc_update"),
     ("Inam wapas lene ke liye bheji gayi request approve kare aur apna UPI PIN dale", "upi_receive_trick"),
+    ("Refund lene ke liye link kholen aur apna UPI PIN dale", "upi_receive_trick"),
+    ("Refund paane ke liye bank details bhare to paisa turant milega", "kyc_update"),
 ])
 def test_hinglish_pin_and_details(text, code):
     assert code in {h.code for h in find_tactics(fold(text))[0]}
@@ -96,6 +98,13 @@ def test_hinglish_pin_and_details(text, code):
     "Bank detail bharo mat",
     "शाखा के फॉर्म में पैन नंबर भरें",
     "Refund paane ke liye bank detail kabhi mat bharo",
+    "Refund lene ke liye na to link kholen aur apna UPI PIN dale",
+    "Refund paane ke liye bank details bhare to ye fraud hai",
+    "Refund lene ke liye bheji gayi request approve kare aur apna UPI PIN dale to ye scam hai",
+    "Refund paane ke liye na apna aadhaar aur bank detail bhare",
+    "Paise lene ke liye ATM me card lagaye aur apna PIN dale",
+    "किस्त पाने के लिए न अपना आधार और बैंक विवरण भरें",
+    "किस्त पाने के लिए अपना आधार और बैंक विवरण भरें तो यह धोखा है",
 ])
 def test_hinglish_warnings_stay_quiet(text):
     assert not {"upi_receive_trick", "kyc_update"} & {h.code for h in find_tactics(fold(text))[0]}
