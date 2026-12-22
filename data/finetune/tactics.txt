@@ -1,5 +1,5 @@
 # <line index in data/handwritten.jsonl, from 0>|code=exact words from that message|...
-# Hand-labelled. scripts/build_finetune.py fails if a quote is not in its message.
+# scripts/build_finetune.py fails if a quote is not in its message.
 0|account_threat=account will be blocked|kyc_update=incomplete KYC|click_bait=Update PAN now at|urgency=blocked today
 1|account_threat=access is suspended|click_bait=Re-activate by verifying your details here|urgency=within 2 hours
 2|account_threat=temporarily blocked|credential_request=share the OTP
