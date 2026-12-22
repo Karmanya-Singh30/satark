@@ -38,7 +38,7 @@ About half of these messages are scams. In a real inbox, where most messages are
 
 **With the local AI** (`python scripts/evaluate.py --data data/blind.jsonl --llm`, and the same for `blind2.jsonl`; `qwen2.5:3b`, temperature 0, one run; `evaluation-ai-blind.md`, `evaluation-ai-blind2.md`):
 
-| Both blind sets (45 scams, 41 genuine) | Without the local AI | With the local AI |
+| Both blind sets, no longer blind (45 scams, 41 genuine) | Without the local AI | With the local AI |
 |---|---:|---:|
 | Scams caught | 36 of 45 | 44 of 45 |
 | Genuine messages flagged | 1 of 41 | 14 of 41 |
@@ -46,13 +46,13 @@ About half of these messages are scams. In a real inbox, where most messages are
 | "Be careful" that really was a scam | 13 of 14 (69% to 99%) | 14 of 27 (34% to 69%) |
 | "No scam signs found" that was a scam | 9 of 49 (10% to 31%) | 1 of 28 (1% to 18%) |
 
-**The local AI (`qwen2.5:3b`) is a trade-off, not an upgrade.** It caught 8 more scams (stock tips, a SIM "upgrade", a free-subscription offer and others) but pushed 13 more genuine messages into a warning: bank KYC, card and mandate alerts, CERT-In advisories and similar official messages, one of them up to "Likely scam". It threw away 5 of its own 85 quotes because they failed the check, but a quote that passes only proves the words are in the message, not that the AI read them correctly. And since the AI can only raise a score, it can add false alarms and never remove one. A typical answer took 1.5 seconds on a laptop GPU (RTX 4050).
+**The local AI (`qwen2.5:3b`) is a trade-off, not an upgrade.** It caught 8 more scams (stock tips, a SIM "upgrade", a free-subscription offer and others) but pushed 13 more genuine messages into a warning: bank KYC, card and mandate alerts, CERT-In advisories and similar official messages. It also raised one already-flagged genuine message to "Likely scam". It threw away 5 of its own 85 quotes because they failed the check, but a quote that passes only proves the words are in the message, not that the AI read them correctly. And since the AI can only raise a score, it can add false alarms and never remove one. A typical answer took 1.5 seconds on a laptop GPU (RTX 4050).
 
 **Rules, text model and both together** (blind set 2, first run): rules alone caught 14 of 25 and flagged 5 of 21 genuine; the text model alone caught 21 of 25 but flagged 9 of 21; Satark caught 16 and flagged 4. The text model finds more scams but raises far more false alarms, so on its own it can never raise more than "Be careful", and only when it is very sure; every stronger warning comes with a reason you can see.
 
 **Do the highlights explain the verdict?** For each flagged scam, Satark re-checks the message with the highlighted words blanked out ("If the highlighted parts were removed", under How Satark decided). 74 of 75 flagged scams fall to "No scam signs found"; blanking the same amount of other words does so for 1%. The rules are built from those very words, so the honest test is the text model alone: blanking the highlights lowers its scam score by 13 points on average, blanking other words by about 0.
 
-**Disguised scams.** Each scam was rewritten with tricks scammers use against keyword filters and checked with the clean-up step off and on. On blind set 2 (current version), the clean-up step lifts catches from 40–76% to 84–92%:
+**Disguised scams.** Each scam was rewritten with tricks scammers use against keyword filters and checked with the clean-up step off and on. On blind set 2 (current version), the clean-up step lifts catches from 40–76% to 84–92%. These are the tricks the clean-up step was built for.
 
 | Disguise | Clean-up off | Clean-up on |
 |---|---:|---:|
