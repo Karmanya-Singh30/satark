@@ -30,3 +30,12 @@ def test_app_shell_manifest_and_share_target_are_served():
 def test_status_reports_what_is_running():
     s = client.get("/api/status").json()
     assert s["text_model"] is True and s["local_ai"] is False
+
+
+def test_the_local_ai_is_only_asked_when_the_request_turns_it_on(monkeypatch):
+    asked, real = [], server.checker.check
+    monkeypatch.setattr(server.checker, "use_llm", True)
+    monkeypatch.setattr(server.checker, "check", lambda text, **kw: asked.append(kw["use_llm"]) or real(text, **{**kw, "use_llm": False}))
+    client.post("/api/check", json={"message": "hello"})
+    client.post("/api/check", json={"message": "hello", "use_ai": True})
+    assert asked == [False, True]

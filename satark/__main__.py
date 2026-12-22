@@ -1,4 +1,4 @@
-"""Command line: python -m satark "message text" [--sender AX-HDFCBK-T] [--json] [--no-ai]"""
+"""Command line: python -m satark "message text" [--sender AX-HDFCBK-T] [--json] [--ai]"""
 
 import argparse
 import json
@@ -12,12 +12,12 @@ def main() -> int:
     ap.add_argument("message", nargs="?", help="message text (reads standard input if left out)")
     ap.add_argument("--sender", help="sender name or number, if known")
     ap.add_argument("--json", action="store_true", help="print the full result as JSON")
-    ap.add_argument("--no-ai", action="store_true", help="don't ask the local AI")
+    ap.add_argument("--ai", action="store_true", help="also ask the local AI (catches more, more false alarms)")
     args = ap.parse_args()
     message = args.message if args.message is not None else sys.stdin.read()
     if not message.strip():
         ap.error("give a message to check")
-    v = Checker(use_llm=not args.no_ai).check(message, sender=args.sender)
+    v = Checker(use_llm=args.ai).check(message, sender=args.sender)
     if args.json:
         print(json.dumps(v.to_dict(), ensure_ascii=False, indent=2))
         return 0

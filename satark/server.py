@@ -53,7 +53,7 @@ async def guard(request: Request, call_next):
 class CheckRequest(BaseModel):
     message: str = Field(..., description="The message text, as received")
     sender: str | None = Field(None, description="Sender name or number, if known (e.g. AX-HDFCBK-T)")
-    use_ai: bool = Field(True, description="Ask the local AI for a second opinion if it is running")
+    use_ai: bool = Field(False, description="Also ask the local AI, if it is running. Off by default: it raises false alarms")
 
 
 @app.post("/api/check")
@@ -89,7 +89,8 @@ def api_redteam(req: RedTeamRequest) -> JSONResponse:
 
 
 @app.post("/api/check-image")
-async def api_check_image(image: UploadFile = File(...), sender: str | None = None) -> JSONResponse:
+async def api_check_image(image: UploadFile = File(...), sender: str | None = None,
+                          use_ai: bool = False) -> JSONResponse:
     if not ocr.available():
         raise HTTPException(status_code=501, detail="Screenshot reading isn't installed. Paste the message text instead.")
     data = await image.read(MAX_IMAGE + 1)
@@ -101,7 +102,7 @@ async def api_check_image(image: UploadFile = File(...), sender: str | None = No
         raise HTTPException(status_code=422, detail="Satark couldn't read that image. Try a clearer screenshot, or paste the text.")
     if not text.strip():
         raise HTTPException(status_code=422, detail="No text found in that image. Hindi screenshots can't be read yet; paste the text instead.")
-    verdict = checker.check(text[:5000], sender=sender, use_llm=checker.use_llm)
+    verdict = checker.check(text[:5000], sender=sender, use_llm=use_ai and checker.use_llm)
     out = verdict.to_dict()
     out["message"] = text[:5000]
     out["from_image"] = True

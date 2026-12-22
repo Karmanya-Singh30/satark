@@ -1,6 +1,6 @@
 """A second opinion from a local language model, kept honest.
 
-When Ollama is running on the same machine, Satark asks a small local model to
+When Ollama is running on the same machine and the person turns it on, Satark asks a small local model to
 read the message and name the scam tactics it sees, quoting the exact words.
 Language models can invent quotes, so every claim is checked: a tactic is kept
 only if its quote appears word for word in the message. The model can add

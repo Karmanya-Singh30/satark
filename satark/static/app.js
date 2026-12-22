@@ -278,7 +278,7 @@ async function checkImage(blob) {
   try {
     const form = new FormData();
     form.append("image", blob, "screenshot.png");
-    const res = await fetch("/api/check-image", { method: "POST", body: form });
+    const res = await fetch(`/api/check-image?use_ai=${$("#use-ai").checked}`, { method: "POST", body: form });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "failed");
     $("#message").value = data.message;
@@ -370,7 +370,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const s = await (await fetch("/api/status")).json();
     $("#ai-row").hidden = !s.local_ai;
     $("#shot-btn").hidden = !s.screenshots;
-    $("#use-ai").checked = !!s.local_ai;
   } catch { /* status is optional */ }
 
   // Opened from the Android share sheet (Web Share Target) or a link with ?text=
