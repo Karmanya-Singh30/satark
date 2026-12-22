@@ -31,7 +31,7 @@ Most Indian families have a group chat where someone forwards "Your electricity 
 
 ## What it does
 
-Paste a message, upload a screenshot of it, or share it straight from WhatsApp on Android, and Satark:
+Paste a message, upload a screenshot of it, or on Android share a screenshot to it from the share sheet, and Satark:
 
 - says **Likely scam**, **Be careful** or **No scam signs found** (it never says "safe"),
 - names the scam ("Fake electricity bill", "Digital arrest scam", "UPI 'receive money' trick"),
@@ -54,7 +54,7 @@ Satark has four layers, each measured on the test sets.
 
 Around these sit three tools that keep Satark honest: a red-team attacker that tries to reword scams past it (also live in the app), a "Reported before" lookup against published scam alerts that never changes the score, and offline screenshot reading with RapidOCR.
 
-The web app is plain HTML, CSS and JavaScript served by FastAPI, with a strict Content Security Policy. It installs as a phone app and registers as an Android share target, so WhatsApp → Share → Satark runs a check in one tap. The shared text is passed to the page in the part of the address after `#`, so it stays out of web server access logs; the check itself sends the text to the Satark server you use, which is why you can run your own.
+The web app is plain HTML, CSS and JavaScript served by FastAPI, with a strict Content Security Policy. It installs as a phone app and registers as an Android share target, so on a phone you can screenshot a WhatsApp chat, tap Share, pick Satark, and it reads the image and checks it. Apps that share text can send the text itself. The shared text is passed to the page in the part of the address after `#`, so it stays out of web server access logs; the check itself sends the text to the Satark server you use, which is why you can run your own.
 
 ## How AI is used
 

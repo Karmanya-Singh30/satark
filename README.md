@@ -22,7 +22,7 @@ The people most likely to fall for them, parents and grandparents, are the least
 
 ## What Satark does
 
-Paste a message, upload a screenshot of it (read offline), or share it straight from WhatsApp on Android, and Satark:
+Paste a message, upload a screenshot of it (read offline), or on Android share a screenshot to it from the share sheet, and Satark:
 
 1. **Undoes disguises.** Look-alike letters from other alphabets, small capitals, accent marks, emoji and invisible characters inside words, digits swapped in for letters, spaced-out words, SMS shorthand (`ur acnt wil b blckd`), words with their vowels dropped, misspelt key words (`acocunt`) and words broken up with dots (`blo.cked`) are folded back into plain text, while a position map keeps track of the original words for highlighting.
 2. **Checks every link.** It knows the official sites of 42 banks, power companies, tech companies and agencies that scams copy, and trusts anything under `.gov.in` and RBI's new `.bank.in`. It catches:
@@ -114,7 +114,7 @@ The local AI is off until you turn it on: tick **Ask the local AI for a second o
 
 ### On your phone
 
-Open Satark in Chrome on Android and choose **Add to Home screen**. It then appears in the share sheet: long-press a message in WhatsApp, tap **Share**, pick **Satark**, and the check runs straight away. The shared text is passed to the page in the part of the address after `#`, so it stays out of web server access logs. The check itself still sends the text to whichever Satark server you use, so use your own laptop or a copy you host yourself. The phone needs to reach a running Satark server (your laptop on the same Wi-Fi with `HOST=0.0.0.0`, or a hosted copy; `render.yaml` sets up a free one on Render). Installing it and the share sheet need HTTPS, which the hosted copy has.
+Open Satark in Chrome on Android and choose **Add to Home screen**. It then appears in the share sheet: take a screenshot of the message, tap **Share**, pick **Satark**, and it reads the image and checks it. Apps that offer Share for text can send the text itself (WhatsApp on the tested phone did not). A shared screenshot is uploaded to that server to be read. The shared text is passed to the page in the part of the address after `#`, so it stays out of web server access logs. The check itself still sends the text to whichever Satark server you use, so use your own laptop or a copy you host yourself. The phone needs to reach a running Satark server (your laptop on the same Wi-Fi with `HOST=0.0.0.0`, or a hosted copy; `render.yaml` sets up a free one on Render). Installing it and the share sheet need HTTPS, which the hosted copy has.
 
 ### Tests and evaluation
 
