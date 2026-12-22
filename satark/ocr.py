@@ -21,8 +21,10 @@ def _engine():
     # One thread: extra threads thrash a fractional-CPU host (125 s vs 25 s per screenshot).
     # det_limit_side_len: the default 736 enlarges a phone screenshot before finding text; 480 is
     # about 30% faster and read more accurately on the rendered test sets.
+    # det_unclip_ratio: the default 1.6 crops words so tightly that small text loses its spaces
+    # ("Yourelectricitywill"), which hid scams.
     return RapidOCR(max_side_len=1280, det_limit_side_len=480, rec_batch_num=1, use_cls=False,
-                    intra_op_num_threads=1)
+                    intra_op_num_threads=1, det_unclip_ratio=2.0)
 
 
 def available() -> bool:
