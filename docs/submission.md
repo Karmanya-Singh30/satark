@@ -1,6 +1,6 @@
 # Devpost submission text
 
-Paste each part into the matching Devpost field. Replace the two links marked TODO.
+Paste each part into the matching Devpost field. Replace the link marked TODO.
 
 ---
 
