@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
   <title>Satark: check a message before you act on it</title>
   <meta name="description" content="Paste a suspicious SMS or WhatsApp message. Satark tells you whether it looks like a scam, shows why, and what to do. English and Hindi.">
   <meta name="theme-color" content="#161d33">
   <link rel="manifest" href="/static/manifest.webmanifest">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/static/icon-192.png">
-  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/app.css?v=4">
 </head>
 <body>
   <header>
@@ -35,8 +36,8 @@
   <main class="wrap">
     <section id="home" class="stack" aria-labelledby="h-check">
       <div>
-        <h1 id="h-check" data-i18n="title" tabindex="-1">Got a suspicious message?</h1>
-        <p class="lead" data-i18n="lead">Paste it here. Satark tells you if it looks like a scam, why, and what to do.</p>
+        <h1 id="h-check" data-i18n="title" tabindex="-1">Check a message before you act on it</h1>
+        <p class="lead" data-i18n="lead">Paste an SMS or WhatsApp message. Satark points out the scam tricks in it and tells you what to do next.</p>
         <figure class="eg">
           <p class="bubble" id="eg-text"></p>
           <figcaption data-i18n="egCaption"></figcaption>
@@ -54,18 +55,18 @@
 
         <label class="check" id="ai-row" hidden>
           <input type="checkbox" id="use-ai">
-          <span data-i18n="useAi">Also ask the on-device AI (slower)</span>
+          <span data-i18n="useAi">Ask the local AI for a second opinion</span>
         </label>
 
         <button type="submit" class="btn primary" id="submit"><span class="spinner" aria-hidden="true"></span><span data-i18n="check">Check message</span></button>
         <label class="btn secondary file-btn" id="shot-btn" hidden>
           <input type="file" id="shot" accept="image/*">
-          <span data-i18n="shot">Upload screenshot</span>
+          <span data-i18n="shot">Check a screenshot</span>
         </label>
       </form>
 
       <div>
-        <p class="samples-title" data-i18n="try">Or try an example</p>
+        <p class="samples-title" data-i18n="try">Try a sample:</p>
         <div class="samples">
           <button type="button" class="btn secondary" data-sample="electricity" data-i18n="s1">Electricity bill</button>
           <button type="button" class="btn secondary" data-sample="arrest" data-i18n="s2">Digital arrest</button>
@@ -82,7 +83,7 @@
         <a class="btn" href="tel:1930" data-i18n="call">Call 1930</a>
       </aside>
 
-      <p class="fine" data-i18n="privacy">Satark checks the message on the computer it runs on. It doesn't save the message or pass it to any other service.</p>
+      <p class="fine" data-i18n="privacy">Your message goes to the Satark server to be checked. Satark doesn't save it or pass it to any other service.</p>
     </section>
 
     <section id="result" hidden>
@@ -181,6 +182,6 @@
     <p class="fine" data-i18n="privacy"></p>
   </template>
 
-  <script src="/static/app.js" defer></script>
+  <script src="/static/app.js?v=4" defer></script>
 </body>
 </html>

@@ -18,7 +18,7 @@ const T = {
     emptyTitle: "What Satark looks for",
     e1: "Links that copy a bank or government website", e2: "Requests for your OTP, PIN or a fee",
     e3: "Threats of arrest, blocked accounts or power cuts", e4: "Letters and symbols used to sneak past spam filters",
-    privacy: "Satark checks the message on the computer it runs on. It doesn't save the message or pass it to any other service.",
+    privacy: "Your message goes to the Satark server to be checked. Satark doesn't save it or pass it to any other service.",
     foot: "Satark gives advice, not a guarantee. If you have lost money, call 1930 now.",
     inMessage: "In the message", why: "Why", minor: "Minor signs, not enough to warn", todo: "What to do", warnTitle: "Warn your family",
     copy: "Copy", copied: "Copied", whatsapp: "Share on WhatsApp", reportTitle: "Report draft",
@@ -27,7 +27,7 @@ const T = {
     noSigns: "None of Satark's checks matched this message.",
     protective: (q) => `It also contains a normal safety line: “${q}”.`,
     src: { rules: "found by the rules", "text model": "from the text model", "local AI": "from the local AI, quote checked", "rules + local AI": "found by the rules, confirmed by the local AI" },
-    empty: "Paste a message to check.", failed: "Satark couldn't check the message. Is the Satark server still running?",
+    empty: "Paste a message to check.", failed: "Satark couldn't check the message. Please try again in a little while.",
     tWithout: "If the highlighted parts were removed", tRule: "Rule evidence", tModel: "Text model", tModelVal: (p, w) => `${p}% scam-like${w ? `, leaning on “${w}”` : ""}`,
     tAi: "Local AI", tLinks: "Links", tNone: "none", tAiSays: "The AI's reading", tRejected: "Quotes thrown away",
     aiStatus: { ok: (m, s) => `${m} answered in ${s}s`, off: () => "not running (Satark works without it)", skipped: () => "not asked", error: () => "gave an answer Satark couldn't read, so it was ignored" },
@@ -51,7 +51,7 @@ const T = {
     emptyTitle: "Satark क्या देखता है",
     e1: "बैंक या सरकारी वेबसाइट की नकल वाले लिंक", e2: "ओटीपी, पिन या फीस की माँग",
     e3: "गिरफ्तारी, खाता बंद या बिजली कटने की धमकी", e4: "स्पैम फ़िल्टर से बचने के लिए बदले गए अक्षर",
-    privacy: "Satark संदेश को उसी कंप्यूटर पर जाँचता है जिस पर वह चल रहा है। संदेश न सहेजा जाता है, न किसी और सेवा को भेजा जाता है।",
+    privacy: "आपका संदेश जाँच के लिए Satark के सर्वर पर जाता है। Satark उसे न सहेजता है, न किसी और सेवा को भेजता है।",
     foot: "Satark सलाह देता है, गारंटी नहीं। अगर पैसे गए हैं तो अभी 1930 पर फ़ोन करें।",
     inMessage: "संदेश में", why: "क्यों", minor: "छोटे संकेत, चेतावनी के लिए काफ़ी नहीं", todo: "अब क्या करें", warnTitle: "परिवार को सावधान करें",
     copy: "कॉपी करें", copied: "कॉपी हो गया", whatsapp: "व्हाट्सऐप पर भेजें", reportTitle: "शिकायत का मसौदा",
@@ -60,7 +60,7 @@ const T = {
     noSigns: "Satark की कोई भी जाँच इस संदेश से मेल नहीं खाई।",
     protective: (q) => `इसमें एक सामान्य सुरक्षा पंक्ति भी है: “${q}”।`,
     src: { rules: "नियमों से मिला", "text model": "टेक्स्ट मॉडल से", "local AI": "लोकल एआई से, उद्धरण जाँचा गया", "rules + local AI": "नियमों से मिला, लोकल एआई ने पुष्टि की" },
-    empty: "जाँचने के लिए संदेश पेस्ट करें।", failed: "Satark संदेश नहीं जाँच पाया। क्या Satark सर्वर चल रहा है?",
+    empty: "जाँचने के लिए संदेश पेस्ट करें।", failed: "Satark संदेश नहीं जाँच पाया। थोड़ी देर बाद फिर कोशिश करें।",
     tWithout: "हाइलाइट किए हिस्से हटाने पर", tRule: "नियमों के सबूत", tModel: "टेक्स्ट मॉडल", tModelVal: (p, w) => `${p}% ठगी जैसा${w ? `, “${w}” के आधार पर` : ""}`,
     tAi: "लोकल एआई", tLinks: "लिंक", tNone: "कोई नहीं", tAiSays: "एआई की राय", tRejected: "हटाए गए उद्धरण",
     aiStatus: { ok: (m, s) => `${m} ने ${s} सेकंड में जवाब दिया`, off: () => "नहीं चल रहा (Satark इसके बिना भी काम करता है)", skipped: () => "नहीं पूछा गया", error: () => "जवाब पढ़ा नहीं जा सका, इसलिए छोड़ दिया" },
@@ -224,7 +224,7 @@ function setupListen(button, text) {
   const show = () => { button.hidden = !localVoice(); };
   show();
   if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", show, { once: true });
-  let speaking = false;
+  let speaking = false, current = null;
   const label = () => { button.textContent = t(speaking ? "stopListen" : "listen"); };
   label();
   button.addEventListener("click", () => {
@@ -233,8 +233,10 @@ function setupListen(button, text) {
     if (speaking) {
       const u = new SpeechSynthesisUtterance(text);
       u.voice = localVoice();
+      if (!u.voice) { speaking = false; return; }
+      current = u;
       u.lang = lang === "hi" ? "hi-IN" : "en-IN";
-      u.onend = u.onerror = () => { speaking = false; label(); };
+      u.onend = u.onerror = () => { if (u === current) { speaking = false; label(); } };
       speechSynthesis.speak(u);
     }
     label();
@@ -250,6 +252,8 @@ function goHome() {
   last = null;
   stopSpeech();
   $("#output").replaceChildren();
+  $("#message").value = "";
+  $("#sender").value = "";
   showView(false);
   window.scrollTo(0, 0);
   $("#h-check").focus();
@@ -257,6 +261,7 @@ function goHome() {
 
 /* Only after a finished check: never from a re-render on language change. */
 function revealResult() {
+  if (!history.state) history.pushState({ result: true }, "");
   window.scrollTo(0, 0);
   $(".verdict-label").focus({ preventScroll: true });
 }
@@ -283,7 +288,7 @@ function render(v) {
     $(".verdict-sub", out).hidden = false;
     $(".paid", out).hidden = true;
   }
-  $(".back", out).addEventListener("click", goHome);
+  $(".back", out).addEventListener("click", () => history.back());
   const note = lang === "hi" && v.disagreement_hi ? v.disagreement_hi : v.disagreement;
   if (note) { $(".note", out).textContent = note; $(".note", out).hidden = false; }
 
@@ -292,7 +297,7 @@ function render(v) {
   from.textContent = v.sender ? `${t("from")} ${v.sender}` : t("unknownSender");
   // A reason with no words to mark (the sender, for one) gets its number here.
   v.evidence.forEach((ev, i) => {
-    if (!(ev.spans || []).length) from.append(el("span", { class: "num" }, String(i + 1)));
+    if (ev.kind === "sender" && !(ev.spans || []).length) from.append(el("span", { class: "num" }, String(i + 1)));
   });
 
   const list = $(".evidence", out);
@@ -350,10 +355,12 @@ function render(v) {
   with1930($(".first-action", out), first || "");
   const acts = $(".actions", out);
   // The "already paid" box already says to call 1930.
-  rest.filter((a) => v.level === "clear" || !a.includes("1930"))
-    .forEach((a) => acts.append(with1930(el("li"), a)));
+  const more = rest.filter((a) => v.level === "clear" || !a.includes("1930"));
+  const second = v.level !== "clear" && more.length && !more[0].includes("sancharsaathi") ? more.shift() : "";
+  if (second) $(".first-action", out).after(with1930(el("p", { class: "big first-action" }), second));
+  more.forEach((a) => acts.append(with1930(el("li"), a)));
   $(".also", out).hidden = !acts.children.length;
-  setupListen($(".listen", out), [$(".verdict-label", out).textContent, fam, first].filter(Boolean).join(". "));
+  setupListen($(".listen", out), [$(".verdict-label", out).textContent, fam, first, second].filter(Boolean).join(". "));
 
   const warn = lang === "hi" ? v.family_warning_hi : v.family_warning;
   $(".warn-text", out).textContent = warn;
@@ -392,6 +399,7 @@ async function checkImage(blob) {
   const btn = $("#submit");
   btn.disabled = true;
   const typed = $("#message").value;
+  const id = ++latest;
   showView(false);
   $("#message").value = t("reading");
   $("#status").textContent = t("reading");
@@ -401,22 +409,26 @@ async function checkImage(blob) {
     form.append("image", blob, "screenshot.png");
     const res = await fetch(`/api/check-image?use_ai=${$("#use-ai").checked}`, { method: "POST", body: form });
     const data = await res.json();
+    if (id !== latest) return;
     if (!res.ok) throw new Error(data.detail || "failed");
     $("#message").value = data.message;
     $("#sender").value = "";
     render(data);
     revealResult();
   } catch (e) {
+    if (id !== latest) return;
     $("#message").value = typed;
     err.textContent = e.message && e.message !== "failed" && !e.message.includes("fetch") ? e.message : t("failed");
     err.hidden = false;
     showView(false);
     err.scrollIntoView({ block: "center" });
   } finally {
-    $("#status").textContent = "";
     clearTimeout(spin);
-    btn.classList.remove("busy");
-    btn.disabled = false;
+    if (id === latest) {
+      $("#status").textContent = "";
+      btn.classList.remove("busy");
+      btn.disabled = false;
+    }
   }
 }
 
@@ -445,6 +457,8 @@ async function fool(message, block) {
   }
 }
 
+let latest = 0;
+
 async function check() {
   const message = $("#message").value.trim();
   const err = $("#message-error");
@@ -456,25 +470,30 @@ async function check() {
   $("#status").textContent = t("checking");
   const spin = setTimeout(() => btn.classList.add("busy"), 200);
   const sender = $("#sender").value.trim();
+  const id = ++latest;
   try {
     const res = await fetch("/api/check", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message, sender: sender || null, use_ai: $("#use-ai").checked }),
     });
     const data = await res.json();
+    if (id !== latest) return;
     if (!res.ok) throw new Error(data.detail || "failed");
     render({ ...data, sender });
     revealResult();
   } catch (e) {
+    if (id !== latest) return;
     err.textContent = e.message && e.message !== "failed" && !e.message.includes("fetch") ? e.message : t("failed");
     err.hidden = false;
     showView(false);
     err.scrollIntoView({ block: "center" });
   } finally {
-    $("#status").textContent = "";
     clearTimeout(spin);
-    btn.classList.remove("busy");
-    btn.disabled = false;
+    if (id === latest) {
+      $("#status").textContent = "";
+      btn.classList.remove("busy");
+      btn.disabled = false;
+    }
   }
 }
 
@@ -503,9 +522,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const text = btn.dataset.copy === "warn" ? (lang === "hi" ? last.family_warning_hi : last.family_warning) : last.report_text;
     let ok = true;
     try { await navigator.clipboard.writeText(text); } catch { ok = false; }
-    btn.textContent = t(ok ? "copied" : "copy");
+    btn.textContent = t(ok ? "copied" : "copyFail");
     $("#status").textContent = t(ok ? "copied" : "copyFail");
-    setTimeout(() => { btn.textContent = t("copy"); }, 1500);
+    setTimeout(() => { btn.textContent = t("copy"); }, ok ? 1500 : 5000);
   });
 
   try {
@@ -517,6 +536,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Opened from the Android share sheet (Web Share Target) or a link with ?text=
   // Opened from the Android share sheet: the service worker (or /share) puts the text in the
   // URL fragment, which is never sent to a server.
+  if (history.state) history.replaceState(null, "");
+  window.addEventListener("popstate", () => { if (!$("#result").hidden) goHome(); });
   $("#shot").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) checkImage(f); e.target.value = ""; });
   if (location.hash === "#share-image" && "caches" in window) {
     history.replaceState(null, "", "/");
