@@ -3,153 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
   <title>Satark: check a message before you act on it</title>
-  <meta name="description" content="Paste or share a suspicious SMS or WhatsApp message. Satark shows the scam tricks it uses, in English and Hindi.">
-  <meta name="theme-color" content="#1d2433">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="description" content="Paste a suspicious SMS or WhatsApp message. Satark tells you whether it looks like a scam, shows why, and what to do. English and Hindi.">
+  <meta name="theme-color" content="#161d33">
+  <link rel="manifest" href="/static/manifest.webmanifest">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/static/icon-192.png">
-  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/app.css?v=4">
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-row">
+  <header>
+    <div class="wrap">
       <a class="brand" href="/">
-        <img src="/static/icon.svg" alt="" width="28" height="28">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9.4 8 11 4.6-1.6 8-5.8 8-11V5z" fill="#2c4bcf"/><path d="M11 7h2v7h-2zm0 8.5h2v2h-2z" fill="#fdfdff"/></svg>
         <span>Satark</span>
       </a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">English</button>
-        <button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+      <div class="tools">
+        <div class="seg lang" role="group" aria-label="Language / भाषा">
+          <button type="button" data-lang="en" lang="en">English</button>
+          <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+        </div>
+        <div class="seg sizes" role="group" aria-label="Text size">
+          <button type="button" data-size="0" aria-label="Normal text">A</button>
+          <button type="button" data-size="1" aria-label="Large text">A+</button>
+          <button type="button" data-size="2" aria-label="Largest text">A++</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="wrap layout">
-    <section class="input" aria-labelledby="h-check">
-      <h1 id="h-check" data-i18n="title">Check a message before you act on it</h1>
-      <p class="lead" data-i18n="lead">Paste an SMS or WhatsApp message. Satark points out the scam tricks in it and tells you what to do next.</p>
+  <main class="wrap">
+    <section id="home" class="stack" aria-labelledby="h-check">
+      <div>
+        <h1 id="h-check" data-i18n="title" tabindex="-1">Check a message before you act on it</h1>
+        <p class="lead" data-i18n="lead">Paste an SMS or WhatsApp message. Satark points out the scam tricks in it and tells you what to do next.</p>
+        <figure class="eg">
+          <p class="bubble" id="eg-text"></p>
+          <figcaption data-i18n="egCaption"></figcaption>
+        </figure>
+      </div>
 
       <form id="form" novalidate>
         <label for="message" data-i18n="messageLabel">Message</label>
-        <textarea id="message" name="message" rows="9" maxlength="5000" spellcheck="false"
-          placeholder="Paste the message here"></textarea>
-        <p class="field-error" id="message-error" role="alert" hidden></p>
+        <textarea id="message" rows="5" maxlength="5000" spellcheck="false" aria-describedby="message-error"></textarea>
+        <p id="message-error" class="field-error" role="alert" hidden></p>
 
         <label for="sender"><span data-i18n="senderLabel">Sender</span> <span class="muted" data-i18n="optional">(optional)</span></label>
-        <input id="sender" name="sender" type="text" autocomplete="off" spellcheck="false"
-          placeholder="Like AX-HDFCBK-T or 98xxxxxx10">
+        <p class="hint" id="sender-hint" data-i18n="senderHint">Name or number shown on top of the message</p>
+        <input id="sender" type="text" autocomplete="off" aria-describedby="sender-hint">
 
         <label class="check" id="ai-row" hidden>
           <input type="checkbox" id="use-ai">
           <span data-i18n="useAi">Ask the local AI for a second opinion</span>
         </label>
 
-        <div class="submit-row">
-          <button type="submit" class="primary" id="submit">
-            <span class="spinner" aria-hidden="true"></span>
-            <span data-i18n="check">Check message</span>
-          </button>
-          <label class="secondary file-btn" id="shot-btn" hidden>
-            <input type="file" id="shot" accept="image/*">
-            <span data-i18n="shot">Check a screenshot</span>
-          </label>
-        </div>
+        <button type="submit" class="btn primary" id="submit"><span class="spinner" aria-hidden="true"></span><span data-i18n="check">Check message</span></button>
+        <label class="btn secondary file-btn" id="shot-btn" hidden>
+          <input type="file" id="shot" accept="image/*">
+          <span data-i18n="shot">Check a screenshot</span>
+        </label>
       </form>
 
-      <div class="samples">
-        <span class="muted" data-i18n="try">Try a sample:</span>
-        <button type="button" class="link" data-sample="electricity" data-i18n="s1">Electricity bill</button>
-        <button type="button" class="link" data-sample="arrest" data-i18n="s2">Digital arrest</button>
-        <button type="button" class="link" data-sample="disguised" data-i18n="s3">Disguised KYC</button>
-        <button type="button" class="link" data-sample="otp" data-i18n="s4">Genuine bank OTP</button>
+      <div>
+        <p class="samples-title" data-i18n="try">Try a sample:</p>
+        <div class="samples">
+          <button type="button" class="btn secondary" data-sample="electricity" data-i18n="s1">Electricity bill</button>
+          <button type="button" class="btn secondary" data-sample="arrest" data-i18n="s2">Digital arrest</button>
+          <button type="button" class="btn secondary" data-sample="disguised" data-i18n="s3">Disguised KYC</button>
+          <button type="button" class="btn secondary" data-sample="otp" data-i18n="s4">Genuine bank OTP</button>
+        </div>
       </div>
+
+      <aside class="help">
+        <div>
+          <h2 data-i18n="helpH">Already lost money?</h2>
+          <p data-i18n="helpP">Call the cyber-crime helpline now.</p>
+        </div>
+        <a class="btn" href="tel:1930" data-i18n="call">Call 1930</a>
+      </aside>
+
+      <p class="fine" data-i18n="privacy">Your message goes to the Satark server to be checked. Satark doesn't save it or pass it to any other service.</p>
     </section>
 
-    <section class="result" id="result" aria-live="polite">
-      <div class="empty" id="empty">
-        <h2 data-i18n="emptyTitle">What Satark looks for</h2>
-        <ul class="plain">
-          <li data-i18n="e1">Links that copy a bank or government website</li>
-          <li data-i18n="e2">Requests for your OTP, PIN or a fee</li>
-          <li data-i18n="e3">Threats of arrest, blocked accounts or power cuts</li>
-          <li data-i18n="e4">Letters and symbols used to sneak past spam filters</li>
-        </ul>
-        <p class="muted small" data-i18n="privacy">The message is checked on the computer Satark runs on and is not sent anywhere else.</p>
-      </div>
-      <div id="output" hidden></div>
+    <section id="result" hidden>
+      <div id="output"></div>
     </section>
+
+    <p id="status" class="sr-only" role="status"></p>
   </main>
 
-  <footer class="wrap foot">
-    <p class="muted small" data-i18n="foot">Satark gives advice, not a guarantee. If you have lost money, call 1930 now.</p>
+  <footer class="wrap">
+    <p data-i18n="foot">Satark gives advice, not a guarantee. If money has gone, call 1930 now.</p>
   </footer>
 
   <template id="tpl-result">
+    <button type="button" class="btn secondary back" data-i18n="again">Check another message</button>
+
     <div class="verdict">
-      <div class="verdict-head">
-        <span class="verdict-icon" aria-hidden="true"></span>
-        <div>
-          <h2 class="verdict-label"></h2>
-          <p class="verdict-family"></p>
-        </div>
+      <span class="verdict-icon" aria-hidden="true"></span>
+      <div>
+        <h2 class="verdict-label" tabindex="-1"></h2>
+        <p class="verdict-sub" data-i18n="subClear" hidden></p>
+        <p class="verdict-family"></p>
       </div>
-      <div class="meter" role="img">
-        <div class="meter-fill"></div>
-      </div>
-      <p class="meter-text small muted"></p>
-      <p class="note" hidden></p>
     </div>
+    <p class="note" hidden></p>
 
-    <h3 data-i18n="todo">What to do</h3>
-    <ul class="actions"></ul>
+    <section class="do">
+      <h3 data-i18n="todo"></h3>
+      <p class="big first-action"></p>
+      <button type="button" class="btn secondary listen" hidden></button>
+    </section>
 
-    <h3 data-i18n="inMessage">In the message</h3>
-    <div class="message-view"></div>
-
-    <h3 class="why-h" data-i18n="why">Why</h3>
-    <ul class="evidence plain"></ul>
-    <p class="protective small muted" hidden></p>
-
-    <div class="seen-block" hidden>
-      <h3 data-i18n="seen">Reported before</h3>
-      <ul class="seen plain small"></ul>
-    </div>
-
-    <div class="copy-block">
-      <div class="copy-head">
-        <h3 data-i18n="warnTitle">Warn your family</h3>
-        <button type="button" class="secondary copy" data-copy="warn" data-i18n="copy">Copy</button>
-        <a class="secondary wa" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp">Share on WhatsApp</a>
+    <aside class="help paid">
+      <div>
+        <h3 data-i18n="paidH"></h3>
+        <p data-i18n="paidP"></p>
       </div>
+      <a class="btn" href="tel:1930" data-i18n="call"></a>
+    </aside>
+
+    <section class="also">
+      <h3 data-i18n="more"></h3>
+      <ul class="actions plain"></ul>
+    </section>
+
+    <section class="why">
+      <h3 class="why-h" data-i18n="why"></h3>
+      <div class="phone">
+        <p class="from"></p>
+        <div class="message-view bubble"></div>
+      </div>
+      <ol class="evidence reasons"></ol>
+      <p class="protective muted" hidden></p>
+    </section>
+
+    <section class="seen-block" hidden>
+      <h3 data-i18n="seen"></h3>
+      <ul class="seen plain"></ul>
+    </section>
+
+    <section class="copy-block">
+      <h3 data-i18n="warnTitle"></h3>
       <pre class="warn-text"></pre>
-    </div>
-
-    <div class="copy-block">
-      <div class="copy-head">
-        <h3 data-i18n="reportTitle">Report draft</h3>
-        <button type="button" class="secondary copy" data-copy="report" data-i18n="copy">Copy</button>
+      <div class="row">
+        <button type="button" class="btn secondary copy" data-copy="warn" data-i18n="copy"></button>
+        <a class="btn secondary wa" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp"></a>
       </div>
-      <p class="small muted" data-i18n="reportNote">Satark doesn't file anything. Paste this into cybercrime.gov.in or Sanchar Saathi (Chakshu) yourself, or keep it ready when you call 1930.</p>
-      <pre class="report-text"></pre>
-    </div>
+    </section>
 
-    <div class="redteam-block" hidden>
-      <div class="copy-head">
-        <h3 data-i18n="rtTitle">Could a scammer reword this to get past Satark?</h3>
-        <button type="button" class="secondary rt-run" data-i18n="rtRun">Try to fool Satark</button>
+    <section class="redteam-block" hidden>
+      <h3 data-i18n="rtTitle"></h3>
+      <button type="button" class="btn secondary rt-run" data-i18n="rtRun"></button>
+      <p data-i18n="rtNote"></p>
+      <ol class="rt-steps"></ol>
+      <p class="rt-result" role="status" hidden></p>
+    </section>
+
+    <details class="copy-block">
+      <summary data-i18n="reportTitle"></summary>
+      <div>
+        <p data-i18n="reportNote"></p>
+        <button type="button" class="btn secondary copy" data-copy="report" data-i18n="copy"></button>
+        <pre class="report-text"></pre>
       </div>
-      <p class="small muted" data-i18n="rtNote">Satark rewrites the message a few words at a time, the way scammers do, and keeps any change that lowers its own score.</p>
-      <ol class="rt-steps small"></ol>
-      <p class="rt-result" hidden></p>
-    </div>
+    </details>
 
     <details class="tech">
-      <summary data-i18n="tech">How Satark decided</summary>
-      <dl class="tech-list"></dl>
+      <summary data-i18n="tech"></summary>
+      <div>
+        <div class="meter" role="img"><div class="meter-fill"></div></div>
+        <p class="meter-text"></p>
+        <dl class="tech-list"></dl>
+      </div>
     </details>
+
+    <p class="fine" data-i18n="privacy"></p>
   </template>
 
-  <script src="/static/app.js" defer></script>
+  <script src="/static/app.js?v=4" defer></script>
 </body>
 </html>
