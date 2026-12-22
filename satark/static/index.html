@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satark: check a message before you act on it</title>
+  <meta name="description" content="Paste or share a suspicious SMS or WhatsApp message. Satark shows the scam tricks it uses, in English and Hindi.">
+  <meta name="theme-color" content="#1d2433">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/">
+        <img src="/static/icon.svg" alt="" width="28" height="28">
+        <span>Satark</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="input" aria-labelledby="h-check">
+      <h1 id="h-check" data-i18n="title">Check a message before you act on it</h1>
+      <p class="lead" data-i18n="lead">Paste an SMS or WhatsApp message. Satark points out the scam tricks in it and tells you what to do next.</p>
+
+      <form id="form" novalidate>
+        <label for="message" data-i18n="messageLabel">Message</label>
+        <textarea id="message" name="message" rows="9" maxlength="5000" spellcheck="false"
+          placeholder="Paste the message here"></textarea>
+        <p class="field-error" id="message-error" role="alert" hidden></p>
+
+        <label for="sender"><span data-i18n="senderLabel">Sender</span> <span class="muted" data-i18n="optional">(optional)</span></label>
+        <input id="sender" name="sender" type="text" autocomplete="off" spellcheck="false"
+          placeholder="Like AX-HDFCBK-T or 98xxxxxx10">
+
+        <label class="check" id="ai-row" hidden>
+          <input type="checkbox" id="use-ai" checked>
+          <span data-i18n="useAi">Ask the local AI for a second opinion</span>
+        </label>
+
+        <div class="submit-row">
+          <button type="submit" class="primary" id="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-i18n="check">Check message</span>
+          </button>
+          <label class="secondary file-btn" id="shot-btn" hidden>
+            <input type="file" id="shot" accept="image/*">
+            <span data-i18n="shot">Check a screenshot</span>
+          </label>
+        </div>
+      </form>
+
+      <div class="samples">
+        <span class="muted" data-i18n="try">Try a sample:</span>
+        <button type="button" class="link" data-sample="electricity" data-i18n="s1">Electricity bill</button>
+        <button type="button" class="link" data-sample="arrest" data-i18n="s2">Digital arrest</button>
+        <button type="button" class="link" data-sample="disguised" data-i18n="s3">Disguised KYC</button>
+        <button type="button" class="link" data-sample="otp" data-i18n="s4">Genuine bank OTP</button>
+      </div>
+    </section>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="empty" id="empty">
+        <h2 data-i18n="emptyTitle">What Satark looks for</h2>
+        <ul class="plain">
+          <li data-i18n="e1">Links that copy a bank or government website</li>
+          <li data-i18n="e2">Requests for your OTP, PIN or a fee</li>
+          <li data-i18n="e3">Threats of arrest, blocked accounts or power cuts</li>
+          <li data-i18n="e4">Letters and symbols used to sneak past spam filters</li>
+        </ul>
+        <p class="muted small" data-i18n="privacy">The message is checked on the computer Satark runs on and is not sent anywhere else.</p>
+      </div>
+      <div id="output" hidden></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p class="muted small" data-i18n="foot">Satark gives advice, not a guarantee. If you have lost money, call 1930 now.</p>
+  </footer>
+
+  <template id="tpl-result">
+    <div class="verdict">
+      <div class="verdict-head">
+        <span class="verdict-icon" aria-hidden="true"></span>
+        <div>
+          <h2 class="verdict-label"></h2>
+          <p class="verdict-family"></p>
+        </div>
+      </div>
+      <div class="meter" role="img">
+        <div class="meter-fill"></div>
+      </div>
+      <p class="meter-text small muted"></p>
+      <p class="note" hidden></p>
+    </div>
+
+    <h3 data-i18n="inMessage">In the message</h3>
+    <div class="message-view"></div>
+
+    <h3 class="why-h" data-i18n="why">Why</h3>
+    <ul class="evidence plain"></ul>
+    <p class="protective small muted" hidden></p>
+
+    <div class="seen-block" hidden>
+      <h3 data-i18n="seen">Reported before</h3>
+      <ul class="seen plain small"></ul>
+    </div>
+
+    <h3 data-i18n="todo">What to do</h3>
+    <ul class="actions"></ul>
+
+    <div class="copy-block">
+      <div class="copy-head">
+        <h3 data-i18n="warnTitle">Warn your family</h3>
+        <button type="button" class="secondary copy" data-copy="warn" data-i18n="copy">Copy</button>
+        <a class="secondary wa" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp">Share on WhatsApp</a>
+      </div>
+      <pre class="warn-text"></pre>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-head">
+        <h3 data-i18n="reportTitle">Report draft</h3>
+        <button type="button" class="secondary copy" data-copy="report" data-i18n="copy">Copy</button>
+      </div>
+      <p class="small muted" data-i18n="reportNote">Satark doesn't file anything. Paste this into cybercrime.gov.in or Sanchar Saathi (Chakshu) yourself, or keep it ready when you call 1930.</p>
+      <pre class="report-text"></pre>
+    </div>
+
+    <div class="redteam-block" hidden>
+      <div class="copy-head">
+        <h3 data-i18n="rtTitle">Could a scammer reword this to get past Satark?</h3>
+        <button type="button" class="secondary rt-run" data-i18n="rtRun">Try to fool Satark</button>
+      </div>
+      <p class="small muted" data-i18n="rtNote">Satark rewrites the message a few words at a time, the way scammers do, and keeps any change that lowers its own score.</p>
+      <ol class="rt-steps small"></ol>
+      <p class="rt-result" hidden></p>
+    </div>
+
+    <details class="tech">
+      <summary data-i18n="tech">How Satark decided</summary>
+      <dl class="tech-list"></dl>
+    </details>
+  </template>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

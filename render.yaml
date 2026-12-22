@@ -1,0 +1,13 @@
+# Free hosted demo on Render (render.com). The local AI is off there; rules and text model run.
+services:
+  - type: web
+    name: satark
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn satark.server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SATARK_LOCAL_AI
+        value: "off"
+      - key: PYTHON_VERSION
+        value: "3.12.8"

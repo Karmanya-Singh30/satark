@@ -1,0 +1,393 @@
+"use strict";
+
+const T = {
+  en: {
+    title: "Check a message before you act on it",
+    lead: "Paste an SMS or WhatsApp message. Satark points out the scam tricks in it and tells you what to do next.",
+    messageLabel: "Message", senderLabel: "Sender", optional: "(optional)",
+    useAi: "Ask the local AI for a second opinion", check: "Check message", shot: "Check a screenshot",
+    seen: "Reported before",
+    rtTitle: "Could a scammer reword this to get past Satark?", rtRun: "Try to fool Satark", rtBusy: "Rewriting…",
+    rtNote: "Satark rewrites the message a few words at a time, the way scammers do, and keeps any change that lowers its own score.",
+    rtStart: (n) => `Original message: ${n} / 100`, rtStep: (e, n) => `${e}: ${n} / 100`,
+    rtFooled: (k) => `Satark was fooled after ${k} ${k === 1 ? "change" : "changes"}. A message reworded like this would show "No scam signs found", so treat any message asking for money, codes or app installs with care, whatever Satark says.`,
+    rtHeld: (k, n) => `Satark still flags it after ${k} ${k === 1 ? "change" : "changes"}: the best rewrite only brought the score to ${n} / 100.`,
+    seenItem: (src, date, full) => `${src} reported a message worded very much like this one${date ? (full ? " on " : " in ") + date : ""}.`, seenLink: "Read the report (opens the website)",
+    reading: "Reading the screenshot…", try: "Try a sample:",
+    s1: "Electricity bill", s2: "Digital arrest", s3: "Disguised KYC", s4: "Genuine bank OTP",
+    emptyTitle: "What Satark looks for",
+    e1: "Links that copy a bank or government website", e2: "Requests for your OTP, PIN or a fee",
+    e3: "Threats of arrest, blocked accounts or power cuts", e4: "Letters and symbols used to sneak past spam filters",
+    privacy: "Satark checks the message on the computer it runs on. It doesn't save the message or pass it to any other service.",
+    foot: "Satark gives advice, not a guarantee. If you have lost money, call 1930 now.",
+    inMessage: "In the message", why: "Why", minor: "Minor signs, not enough to warn", todo: "What to do", warnTitle: "Warn your family",
+    copy: "Copy", copied: "Copied", whatsapp: "Share on WhatsApp", reportTitle: "Report draft",
+    reportNote: "Satark doesn't file anything. Paste this into cybercrime.gov.in or Sanchar Saathi (Chakshu) yourself, or keep it ready when you call 1930.",
+    tech: "How Satark decided", risk: (n) => `Risk ${n} out of 100`,
+    noSigns: "None of Satark's checks matched this message.",
+    protective: (q) => `It also contains a normal safety line: “${q}”.`,
+    src: { rules: "found by the rules", "text model": "from the text model", "local AI": "from the local AI, quote checked", "rules + local AI": "found by the rules, confirmed by the local AI" },
+    empty: "Paste a message to check.", failed: "Satark couldn't check the message. Is the Satark server still running?",
+    tWithout: "If the highlighted parts were removed", tRule: "Rule evidence", tModel: "Text model", tModelVal: (p, w) => `${p}% scam-like${w ? `, leaning on “${w}”` : ""}`,
+    tAi: "Local AI", tLinks: "Links", tNone: "none", tAiSays: "The AI's reading", tRejected: "Quotes thrown away",
+    aiStatus: { ok: (m, s) => `${m} answered in ${s}s`, off: () => "not running (Satark works without it)", skipped: () => "not asked", error: () => "gave an answer Satark couldn't read, so it was ignored" },
+    dropped: (n) => `${n} quote${n === 1 ? "" : "s"} not found in the message were thrown away`,
+    official: (b) => `official site of ${b}`,
+  },
+  hi: {
+    title: "किसी संदेश पर कुछ करने से पहले उसे जाँचें",
+    lead: "एसएमएस या व्हाट्सऐप संदेश पेस्ट करें। Satark उसमें ठगी की चालें दिखाता है और बताता है कि आगे क्या करें।",
+    messageLabel: "संदेश", senderLabel: "भेजने वाला", optional: "(ज़रूरी नहीं)",
+    useAi: "लोकल एआई से दूसरी राय लें", check: "संदेश जाँचें", shot: "स्क्रीनशॉट जाँचें",
+    seen: "पहले भी रिपोर्ट हुआ",
+    rtTitle: "क्या ठग शब्द बदलकर Satark को चकमा दे सकता है?", rtRun: "Satark को चकमा देकर देखें", rtBusy: "शब्द बदले जा रहे हैं…",
+    rtNote: "Satark ठगों की तरह संदेश के कुछ शब्द बदलता है और हर वह बदलाव रखता है जिससे उसका अपना स्कोर घटे।",
+    rtStart: (n) => `मूल संदेश: ${n} / 100`, rtStep: (e, n) => `${e}: ${n} / 100`,
+    rtFooled: (k) => `${k} बदलाव के बाद Satark चकमा खा गया। ऐसे बदले हुए संदेश पर "ठगी के संकेत नहीं मिले" दिखता, इसलिए पैसे, कोड या ऐप माँगने वाले किसी भी संदेश से सावधान रहें, Satark कुछ भी कहे।`,
+    rtHeld: (k, n) => `${k} बदलाव के बाद भी Satark इसे पकड़ता है: सबसे अच्छा बदलाव स्कोर को सिर्फ़ ${n} / 100 तक ला सका।`,
+    seenItem: (src, date) => `${src} ने${date ? " " + date + " में" : ""} लगभग ऐसा ही संदेश रिपोर्ट किया था।`, seenLink: "रिपोर्ट पढ़ें (वेबसाइट खुलेगी)",
+    reading: "स्क्रीनशॉट पढ़ा जा रहा है…", try: "नमूना आज़माएँ:",
+    s1: "बिजली बिल", s2: "डिजिटल अरेस्ट", s3: "छिपा हुआ केवाईसी", s4: "असली बैंक ओटीपी",
+    emptyTitle: "Satark क्या देखता है",
+    e1: "बैंक या सरकारी वेबसाइट की नकल वाले लिंक", e2: "ओटीपी, पिन या फीस की माँग",
+    e3: "गिरफ्तारी, खाता बंद या बिजली कटने की धमकी", e4: "स्पैम फ़िल्टर से बचने के लिए बदले गए अक्षर",
+    privacy: "Satark संदेश को उसी कंप्यूटर पर जाँचता है जिस पर वह चल रहा है। संदेश न सहेजा जाता है, न किसी और सेवा को भेजा जाता है।",
+    foot: "Satark सलाह देता है, गारंटी नहीं। अगर पैसे गए हैं तो अभी 1930 पर फ़ोन करें।",
+    inMessage: "संदेश में", why: "क्यों", minor: "छोटे संकेत, चेतावनी के लिए काफ़ी नहीं", todo: "अब क्या करें", warnTitle: "परिवार को सावधान करें",
+    copy: "कॉपी करें", copied: "कॉपी हो गया", whatsapp: "व्हाट्सऐप पर भेजें", reportTitle: "शिकायत का मसौदा",
+    reportNote: "Satark कुछ दर्ज नहीं करता। इसे खुद cybercrime.gov.in या संचार साथी (चक्षु) पर पेस्ट करें, या 1930 पर फ़ोन करते समय तैयार रखें।",
+    tech: "Satark ने कैसे तय किया", risk: (n) => `जोखिम 100 में से ${n}`,
+    noSigns: "Satark की कोई भी जाँच इस संदेश से मेल नहीं खाई।",
+    protective: (q) => `इसमें एक सामान्य सुरक्षा पंक्ति भी है: “${q}”।`,
+    src: { rules: "नियमों से मिला", "text model": "टेक्स्ट मॉडल से", "local AI": "लोकल एआई से, उद्धरण जाँचा गया", "rules + local AI": "नियमों से मिला, लोकल एआई ने पुष्टि की" },
+    empty: "जाँचने के लिए संदेश पेस्ट करें।", failed: "Satark संदेश नहीं जाँच पाया। क्या Satark सर्वर चल रहा है?",
+    tWithout: "हाइलाइट किए हिस्से हटाने पर", tRule: "नियमों के सबूत", tModel: "टेक्स्ट मॉडल", tModelVal: (p, w) => `${p}% ठगी जैसा${w ? `, “${w}” के आधार पर` : ""}`,
+    tAi: "लोकल एआई", tLinks: "लिंक", tNone: "कोई नहीं", tAiSays: "एआई की राय", tRejected: "हटाए गए उद्धरण",
+    aiStatus: { ok: (m, s) => `${m} ने ${s} सेकंड में जवाब दिया`, off: () => "नहीं चल रहा (Satark इसके बिना भी काम करता है)", skipped: () => "नहीं पूछा गया", error: () => "जवाब पढ़ा नहीं जा सका, इसलिए छोड़ दिया" },
+    dropped: (n) => `संदेश में न मिलने वाले ${n} उद्धरण हटा दिए गए`,
+    official: (b) => `${b} की आधिकारिक साइट`,
+  },
+};
+
+const SAMPLES = {
+  electricity: { sender: "9123400005", message: "Dear Consumer Your Electricity power will be disconnected tonight at 9.30 pm from electricity office because your previous month bill was not updated. Please immediately contact our electricity officer 9123400005. Thank you" },
+  arrest: { sender: "", message: "This is Inspector Rathore from Mumbai Cyber Crime Branch. A FedEx parcel booked with your Aadhaar contains MDMA and 5 fake passports. A non-bailable arrest warrant has been issued. Stay on the video call for your statement and do not tell anyone, this is a confidential investigation." },
+  disguised: { sender: "VK-SBlNFO", message: "D e a r  c u s t o m e r, y0ur SBI Y0NO acc\u200bount will be bl0cked t0day. Upd\u0430te P\u0410N n0w: https://www.\u043enlinesbi.sbi/kyc" },
+  otp: { sender: "AX-HDFCBK-T", message: "483920 is your OTP for login to HDFC Bank NetBanking. Valid for 5 mins. Do not share this OTP with anyone. HDFC Bank never asks for OTP. -HDFC Bank" },
+};
+
+const ICONS = {
+  scam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v6"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',
+  careful: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor"/></svg>',
+  clear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg>',
+};
+
+let lang = localStorage.getItem("satark-lang") || "en";
+let last = null;
+const $ = (s, el = document) => el.querySelector(s);
+
+function t(key) { return T[lang][key] ?? T.en[key]; }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const v = t(el.dataset.i18n);
+    if (typeof v === "string") el.textContent = v;
+  });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  if (last) render(last);
+}
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+/* Build the message with <mark> around evidence, without ever using innerHTML on message text.
+   Positions from the server count Unicode code points, so work on Array.from(message), not UTF-16 units. */
+function highlighted(message, evidence) {
+  const chars = Array.from(message);
+  const n = chars.length;
+  const owners = Array.from({ length: n + 1 }, () => []);
+  evidence.forEach((ev, i) => {
+    for (const [s, e] of ev.spans || []) {
+      for (let k = Math.max(0, s); k < Math.min(n, e); k++) owners[k].push(i);
+    }
+  });
+  const frag = document.createDocumentFragment();
+  let k = 0;
+  while (k < n) {
+    const key = owners[k].join(",");
+    let j = k + 1;
+    while (j < n && owners[j].join(",") === key) j++;
+    const piece = chars.slice(k, j).join("");
+    if (key) {
+      const first = evidence[owners[k][0]];
+      const titles = [...new Set(owners[k].map((i) => title(evidence[i])))].join("; ");
+      const m = el("mark", { class: `k-${first.kind}`, title: titles, "data-ev": key, tabindex: "0" }, piece);
+      frag.append(m);
+    } else {
+      frag.append(document.createTextNode(piece));
+    }
+    k = j;
+  }
+  return frag;
+}
+
+function title(ev) { return lang === "hi" && ev.title_hi ? ev.title_hi : ev.title; }
+
+/* Tapping a highlight outlines its reason, and tapping a reason outlines its words. */
+function link(out, visible) {
+  const rows = [...out.querySelectorAll(".evidence li[data-i]")];
+  const marks = [...out.querySelectorAll(".message-view mark")];
+  const clear = () => { rows.forEach((r) => r.classList.remove("active")); marks.forEach((m) => m.classList.remove("active")); };
+  const activate = (ids) => {
+    clear();
+    marks.filter((m) => m.dataset.ev.split(",").some((i) => ids.includes(i))).forEach((m) => m.classList.add("active"));
+    const hit = rows.filter((r) => ids.includes(r.dataset.i));
+    hit.forEach((r) => r.classList.add("active"));
+    return hit[0];
+  };
+  marks.forEach((m) => {
+    const go = () => { const r = activate(m.dataset.ev.split(",")); if (r) r.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    m.addEventListener("click", go);
+    m.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  rows.forEach((r) => r.addEventListener("click", () => activate([r.dataset.i])));
+}
+
+function render(v) {
+  last = v;
+  const out = $("#output");
+  out.replaceChildren($("#tpl-result").content.cloneNode(true));
+  out.className = `level-${v.level}`;
+  out.hidden = false;
+  $("#empty").hidden = true;
+
+  $(".verdict-icon", out).innerHTML = ICONS[v.level];
+  $(".verdict-label", out).textContent = lang === "hi" ? v.label_hi : v.label;
+  const fam = lang === "hi" ? v.family_hi : v.family;
+  $(".verdict-family", out).textContent = fam || "";
+  $(".verdict-family", out).hidden = !fam;
+  $(".meter-fill", out).style.width = `${v.score}%`;
+  $(".meter", out).setAttribute("aria-label", t("risk")(v.score));
+  $(".meter-text", out).textContent = t("risk")(v.score);
+  if (v.level === "clear") {
+    // No warning: don't show a half-full risk bar next to "No scam signs found".
+    $(".meter", out).hidden = true;
+    $(".meter-text", out).hidden = true;
+    if (v.evidence.length) $(".why-h", out).dataset.i18n = "minor";
+  }
+  const note = lang === "hi" && v.disagreement_hi ? v.disagreement_hi : v.disagreement;
+  if (note) { $(".note", out).textContent = note; $(".note", out).hidden = false; }
+
+  $(".message-view", out).append(highlighted(v.message, v.evidence));
+
+  const list = $(".evidence", out);
+  if (!v.evidence.length) list.append(el("li", {}, t("noSigns")));
+  v.evidence.forEach((ev, i) => {
+    const li = el("li", { "data-i": String(i) });
+    const title = el("div", { class: "ev-title" }, lang === "hi" && ev.title_hi ? ev.title_hi : ev.title);
+    title.append(el("span", { class: "ev-source" }, (T[lang].src[ev.source] || ev.source)));
+    li.append(title);
+    const why = lang === "hi" && ev.why_hi ? ev.why_hi : ev.why;
+    li.append(el("p", { class: "ev-why" }, why));
+    if (ev.quotes && ev.quotes.length && ev.kind !== "link") {
+      const q = el("p", { class: "ev-quote" });
+      ev.quotes.slice(0, 3).forEach((text, i) => {
+        if (i) q.append(document.createTextNode(", "));
+        q.append(el("q", {}, text.length > 90 ? text.slice(0, 88) + "…" : text));
+      });
+      li.append(q);
+    }
+    list.append(li);
+  });
+  if (v.protective && v.protective.length) {
+    const p = $(".protective", out);
+    p.textContent = t("protective")(v.protective[0]);
+    p.hidden = false;
+  }
+
+  const seen = $(".seen", out);
+  (v.seen_before || []).forEach((m) => {
+    const li = el("li");
+    // Show only as much of the date as the source gave: "2019", "Dec 2019" or "6 Dec 2019".
+    const parts = (m.published || "").split("-").map(Number);
+    let date = "";
+    if (parts[0]) {
+      const loc = lang === "hi" ? "hi-IN" : "en-IN";
+      const d = new Date(Date.UTC(parts[0], (parts[1] || 1) - 1, parts[2] || 1));
+      const opts = parts[2] ? { day: "numeric", month: "short", year: "numeric" } : parts[1] ? { month: "short", year: "numeric" } : { year: "numeric" };
+      date = d.toLocaleDateString(loc, { ...opts, timeZone: "UTC" });
+    }
+    li.append(document.createTextNode(t("seenItem")(m.source_name, date, Boolean(parts[2])) + " "));
+    if (/^https:\/\//.test(m.source_url)) {
+      li.append(el("a", { href: m.source_url, target: "_blank", rel: "noopener noreferrer" }, t("seenLink")));
+    }
+    seen.append(li);
+  });
+  $(".seen-block", out).hidden = !seen.children.length;
+
+  const rt = $(".redteam-block", out);
+  rt.hidden = v.level === "clear";
+  $(".rt-run", out).addEventListener("click", () => fool(v.message, rt));
+
+  const acts = $(".actions", out);
+  (lang === "hi" ? v.actions_hi : v.actions).forEach((a) => acts.append(el("li", {}, a)));
+
+  const warn = lang === "hi" ? v.family_warning_hi : v.family_warning;
+  $(".warn-text", out).textContent = warn;
+  $(".wa", out).href = "https://wa.me/?text=" + encodeURIComponent(warn);
+  $(".report-text", out).textContent = v.report_text;
+  const scamish = v.level !== "clear";
+  out.querySelectorAll(".copy-block").forEach((b) => { b.hidden = !scamish; });
+
+  const dl = $(".tech-list", out);
+  const row = (k, val) => { dl.append(el("dt", {}, k)); dl.append(el("dd", {}, val)); };
+  if (v.counterfactual) row(t("tWithout"), `${v.counterfactual.score} / 100`);
+  row(t("tRule"), `${Math.round(v.rule_risk * 100)} / 100`);
+  if (v.text_model) row(t("tModel"), t("tModelVal")(Math.round(v.text_model.probability * 100), v.text_model.pushed_by.slice(0, 3).join("”, “")));
+  const ai = v.local_ai;
+  let aiText = (T[lang].aiStatus[ai.status] || T.en.aiStatus.off)(ai.model, ai.seconds);
+  if (ai.status === "ok" && ai.dropped_quotes) aiText += `; ${t("dropped")(ai.dropped_quotes)}`;
+  row(t("tAi"), aiText);
+  if (ai.status === "ok" && ai.explanation) row(t("tAiSays"), ai.explanation);
+  if (ai.status === "ok" && ai.rejected && ai.rejected.length) row(t("tRejected"), ai.rejected.map((q) => `“${q}”`).join(", "));
+  row(t("tLinks"), v.links.length ? v.links.map((l) => l.official_for ? `${l.domain} (${t("official")(l.official_for)})` : l.domain).join(", ") : t("tNone"));
+
+  applyStrings(out);
+  link(out);
+}
+
+function applyStrings(root) {
+  root.querySelectorAll("[data-i18n]").forEach((e) => {
+    const v = t(e.dataset.i18n);
+    if (typeof v === "string") e.textContent = v;
+  });
+}
+
+async function checkImage(blob) {
+  const err = $("#message-error");
+  err.hidden = true;
+  const btn = $("#submit");
+  btn.disabled = true;
+  $("#message").value = t("reading");
+  const spin = setTimeout(() => btn.classList.add("busy"), 200);
+  try {
+    const form = new FormData();
+    form.append("image", blob, "screenshot.png");
+    const res = await fetch("/api/check-image", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "failed");
+    $("#message").value = data.message;
+    render(data);
+  } catch (e) {
+    $("#message").value = "";
+    err.textContent = e.message && e.message !== "failed" && !e.message.includes("fetch") ? e.message : t("failed");
+    err.hidden = false;
+  } finally {
+    clearTimeout(spin);
+    btn.classList.remove("busy");
+    btn.disabled = false;
+  }
+}
+
+async function fool(message, block) {
+  const btn = $(".rt-run", block), list = $(".rt-steps", block), result = $(".rt-result", block);
+  btn.disabled = true;
+  btn.textContent = t("rtBusy");
+  list.replaceChildren();
+  result.hidden = true;
+  try {
+    const res = await fetch("/api/redteam", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "failed");
+    data.steps.forEach((st, i) => list.append(el("li", {}, i === 0 ? t("rtStart")(st.score) : t("rtStep")(st.edit, st.score))));
+    const k = data.steps.length - 1;
+    result.textContent = data.fooled ? t("rtFooled")(k) : t("rtHeld")(k, data.steps[k].score);
+    result.hidden = false;
+  } catch (e) {
+    result.textContent = t("failed");
+    result.hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = t("rtRun");
+  }
+}
+
+async function check() {
+  const message = $("#message").value.trim();
+  const err = $("#message-error");
+  if (!message) { err.textContent = t("empty"); err.hidden = false; $("#message").focus(); return; }
+  err.hidden = true;
+  const btn = $("#submit");
+  btn.disabled = true;
+  const spin = setTimeout(() => btn.classList.add("busy"), 200);
+  try {
+    const res = await fetch("/api/check", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, sender: $("#sender").value.trim() || null, use_ai: $("#use-ai").checked }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "failed");
+    render(data);
+    if (window.matchMedia("(max-width: 900px)").matches) $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    err.textContent = e.message && e.message !== "failed" && !e.message.includes("fetch") ? e.message : t("failed");
+    err.hidden = false;
+  } finally {
+    clearTimeout(spin);
+    btn.classList.remove("busy");
+    btn.disabled = false;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  applyLang();
+  $("#form").addEventListener("submit", (e) => { e.preventDefault(); check(); });
+  $("#message").addEventListener("input", () => { $("#message-error").hidden = true; });
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang; localStorage.setItem("satark-lang", lang); applyLang();
+  }));
+  document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
+    const s = SAMPLES[b.dataset.sample];
+    $("#message").value = s.message; $("#sender").value = s.sender; check();
+  }));
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest(".copy");
+    if (!btn || !last) return;
+    const text = btn.dataset.copy === "warn" ? (lang === "hi" ? last.family_warning_hi : last.family_warning) : last.report_text;
+    try { await navigator.clipboard.writeText(text); } catch { /* clipboard blocked: the text is still selectable */ }
+    btn.textContent = t("copied");
+    setTimeout(() => { btn.textContent = t("copy"); }, 1500);
+  });
+
+  try {
+    const s = await (await fetch("/api/status")).json();
+    $("#ai-row").hidden = !s.local_ai;
+    $("#shot-btn").hidden = !s.screenshots;
+    $("#use-ai").checked = !!s.local_ai;
+  } catch { /* status is optional */ }
+
+  // Opened from the Android share sheet (Web Share Target) or a link with ?text=
+  // Opened from the Android share sheet: the service worker (or /share) puts the text in the
+  // URL fragment, which is never sent to a server.
+  $("#shot").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) checkImage(f); e.target.value = ""; });
+  if (location.hash === "#share-image" && "caches" in window) {
+    history.replaceState(null, "", "/");
+    const cache = await caches.open("satark-shared");
+    const res = await cache.match("/shared-image");
+    if (res) { await cache.delete("/shared-image"); checkImage(await res.blob()); }
+  }
+  if (location.hash.startsWith("#share=")) {
+    const shared = decodeURIComponent(location.hash.slice(7));
+    history.replaceState(null, "", "/");
+    if (shared.trim()) { $("#message").value = shared; check(); }
+  }
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+});

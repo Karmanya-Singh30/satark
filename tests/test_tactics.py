@@ -1,0 +1,61 @@
+import pytest
+
+from satark.normalize import fold
+from satark.tactics import find_tactics
+
+
+def found(msg):
+    hits, prot = find_tactics(fold(msg))
+    return {h.code for h in hits}, prot
+
+
+@pytest.mark.parametrize("msg,code", [
+    ("Your SBI account will be blocked today", "account_threat"),
+    ("Aapka khata band ho jayega", "account_threat"),
+    ("Please share the OTP with our executive", "credential_request"),
+    ("Apna OTP bataye", "credential_request"),
+    ("To receive Rs 5000 cashback enter your UPI PIN", "upi_receive_trick"),
+    ("Scan the QR code to receive your refund", "upi_receive_trick"),
+    ("Install AnyDesk and share the code", "control_app"),
+    ("Download the KYC.apk file", "control_app"),
+    ("Your electricity will be disconnected tonight", "electricity"),
+    ("आपका बिजली कनेक्शन आज रात काट दिया जाएगा", "electricity"),
+    ("An arrest warrant has been issued against you", "legal_threat"),
+    ("You are under digital arrest", "legal_threat"),
+    ("This is Mumbai Police cyber crime branch", "authority_claim"),
+    ("Do not tell anyone about this call", "secrecy"),
+    ("Stay on the video call", "secrecy"),
+    ("You have won 25 lakh in KBC lottery", "prize_bait"),
+    ("Pay processing fee of Rs 999", "payment_request"),
+    ("Earn Rs 3000 daily by liking YouTube videos", "task_job"),
+    ("Guaranteed returns of 30% monthly", "investment"),
+    ("Hi mom this is my new number, please send 5000 urgently", "family_emergency"),
+    ("Your parcel is on hold due to incomplete address", "courier"),
+    ("Click here to update your KYC", "click_bait"),
+    ("Act immediately", "urgency"),
+])
+def test_tactic_detected(msg, code):
+    assert code in found(msg)[0]
+
+
+def test_safety_lines_are_not_requests():
+    codes, prot = found("483920 is your OTP. Do not share this OTP with anyone. HDFC Bank never asks for OTP.")
+    assert "credential_request" not in codes
+    assert prot
+
+
+def test_hindi_do_not_click_is_not_click_bait():
+    assert "click_bait" not in found("किसी भी संदिग्ध लिंक पर क्लिक न करें")[0]
+
+
+def test_disguised_words_are_still_caught():
+    codes, _ = found("Y0ur acc\u200bount w1ll be bl0cked. Sh4re 0TP")
+    assert {"account_threat", "credential_request"} <= codes
+
+
+def test_quotes_point_at_the_original_words():
+    msg = "Dear user, your acc0unt will be BLOCKED"
+    hits, _ = find_tactics(fold(msg))
+    hit = next(h for h in hits if h.code == "account_threat")
+    s, e = hit.spans[0]
+    assert msg[s:e] == hit.quotes[0] and "acc0unt" in hit.quotes[0]

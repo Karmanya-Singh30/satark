@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Inter, Segoe UI, Roboto, sans-serif" font-size="14">
+  <rect width="960" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#5d6678"/>
+    </marker>
+  </defs>
+  <g fill="#f6f7f9" stroke="#c4cad5">
+    <rect x="24" y="210" width="150" height="70" rx="8"/>
+    <rect x="220" y="205" width="170" height="84" rx="8"/>
+    <rect x="440" y="40" width="210" height="60" rx="8"/>
+    <rect x="440" y="130" width="210" height="60" rx="8"/>
+    <rect x="440" y="220" width="210" height="60" rx="8"/>
+    <rect x="440" y="330" width="210" height="60" rx="8"/>
+    <rect x="440" y="430" width="210" height="60" rx="8"/>
+    <rect x="700" y="170" width="236" height="90" rx="8"/>
+    <rect x="700" y="320" width="236" height="170" rx="8"/>
+  </g>
+  <g fill="#1d2433">
+    <text x="99" y="240" text-anchor="middle" font-weight="600">Message</text>
+    <text x="99" y="260" text-anchor="middle" fill="#5d6678">pasted or shared</text>
+    <text x="305" y="240" text-anchor="middle" font-weight="600">Clean-up step</text>
+    <text x="305" y="260" text-anchor="middle" fill="#5d6678">undo disguises, keep</text>
+    <text x="305" y="276" text-anchor="middle" fill="#5d6678">a map to the original</text>
+    <text x="545" y="66" text-anchor="middle" font-weight="600">Link checks</text>
+    <text x="545" y="86" text-anchor="middle" fill="#5d6678">42 brands, .gov.in, .bank.in</text>
+    <text x="545" y="156" text-anchor="middle" font-weight="600">28 tactic detectors</text>
+    <text x="545" y="176" text-anchor="middle" fill="#5d6678">English, Hinglish, Hindi</text>
+    <text x="545" y="246" text-anchor="middle" font-weight="600">Sender check</text>
+    <text x="545" y="266" text-anchor="middle" fill="#5d6678">bank name, mobile number?</text>
+    <text x="545" y="356" text-anchor="middle" font-weight="600">Text model</text>
+    <text x="545" y="376" text-anchor="middle" fill="#5d6678">TF-IDF + logistic regression</text>
+    <text x="545" y="456" text-anchor="middle" font-weight="600">Local AI (optional)</text>
+    <text x="545" y="476" text-anchor="middle" fill="#5d6678">Ollama; quotes checked</text>
+    <text x="818" y="200" text-anchor="middle" font-weight="600">Learned fusion</text>
+    <text x="818" y="220" text-anchor="middle" fill="#5d6678">never below the rule</text>
+    <text x="818" y="238" text-anchor="middle" fill="#5d6678">evidence; AI can only add</text>
+    <text x="818" y="350" text-anchor="middle" font-weight="600">Result</text>
+    <text x="818" y="376" text-anchor="middle" fill="#5d6678">verdict and scam name</text>
+    <text x="818" y="398" text-anchor="middle" fill="#5d6678">highlighted evidence</text>
+    <text x="818" y="420" text-anchor="middle" fill="#5d6678">what to do, in English or Hindi</text>
+    <text x="818" y="442" text-anchor="middle" fill="#5d6678">report draft for 1930</text>
+    <text x="818" y="464" text-anchor="middle" fill="#5d6678">warning for family</text>
+  </g>
+  <g stroke="#5d6678" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M174 245H216"/>
+    <path d="M390 235 C415 235 415 70 436 70"/>
+    <path d="M390 240 C415 240 415 160 436 160"/>
+    <path d="M390 245H436"/>
+    <path d="M390 255 C415 255 415 360 436 360"/>
+    <path d="M390 265 C415 265 415 460 436 460"/>
+    <path d="M650 70 C680 70 680 195 696 195"/>
+    <path d="M650 160 C675 160 675 205 696 205"/>
+    <path d="M650 250 C675 250 675 220 696 220"/>
+    <path d="M650 360 C680 360 680 235 696 235"/>
+    <path d="M650 460 C690 460 690 245 696 245"/>
+    <path d="M818 260V316"/>
+  </g>
+</svg>
