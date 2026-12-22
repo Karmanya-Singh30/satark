@@ -202,7 +202,24 @@ def main() -> None:
             w(f"| {name} | {m['precision']:.2f} | {m['recall']:.2f} | {m['fn']} of {sum(y)} | {m['fp']} of {len(y) - sum(y)} |")
         kept = sum(len(o.claims) for o in ok)
         dropped = sum(len(o.dropped) for o in ok)
-        w(f"\nThe AI quoted {kept + dropped} pieces of evidence; {dropped} of them were not in the message and were thrown away.\n")
+        w(f"\nThe AI quoted {kept + dropped} pieces of evidence; {dropped} failed the check (not in the message, "
+          "too short to prove anything, or an unknown tactic) and were thrown away.")
+        secs = sorted(o.seconds for o in ok)
+        w(f"Median time per answer: {secs[len(secs) // 2]:.1f} s.\n")
+        ai_scores = [full.check(r["text"], llm_opinion=o).score / 100 for r, o in zip(rows, ops)]
+        pairs = list(zip(rows, full_scores, ai_scores))
+        for title, hit in [
+            ("Genuine messages the AI pushed into a warning", lambda l, a, b: l == 0 and a < CAREFUL <= b),
+            ("Scams the AI newly caught", lambda l, a, b: l == 1 and a < CAREFUL <= b),
+            ("Genuine messages the AI pushed up to Likely scam", lambda l, a, b: l == 0 and a < LIKELY <= b),
+        ]:
+            found = [r for r, a, b in pairs if hit(r["label"], a, b)]
+            w(f"{title}: {len(found)}")
+            for r in found:
+                w(f"- ({r['kind']}) {r['text'][:140]}")
+        for name, scores in [("without AI", full_scores), ("with AI", ai_scores)]:
+            labels = [r["label"] for r, s in zip(rows, scores) if s >= LIKELY]
+            w(f"\"Likely scam\" {name}: right {sum(labels)} of {len(labels)} times.")
 
     report = "\n".join(lines)
     print(report)

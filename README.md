@@ -43,9 +43,12 @@ Every test message is quoted word for word on a public page (news reports, polic
 
 - **Real scam alerts, collected last:** 17 messages quoted by police, bank and PIB Fact Check alerts. Satark flagged 17 of 17. Many reuse templates already in earlier sets; of the 7 that don't, it flagged 7. This set has only scams, so it shows catches, not false alarms.
 - **Blind tests, first run:** 28 of 45 scams caught (62%), 5 of 41 genuine messages flagged (12%).
-- **Now, after fixing what those sets showed** (so no longer blind): 36 of 45 scams caught, 1 of 41 genuine flagged. "Likely scam" was right 23 of 23 times (95% interval 86% to 100%); 9 of 49 messages marked "No scam signs found" were scams.
+- **Now, without the local AI, after fixing what those sets showed** (so no longer blind): 36 of 45 scams caught, 1 of 41 genuine flagged. "Likely scam" was right 23 of 23 times (95% interval 86% to 100%); 9 of 49 messages marked "No scam signs found" were scams.
+- **With the local AI:** 44 of 45 scams caught, but 14 of 41 genuine messages flagged. See the table below.
 - **Disguises:** on blind set 2, the clean-up step lifts catches of disguised scams from 40–76% to 84–92%.
 - **Red team:** the first attack reworded 95% of caught scams past Satark within 5 edits; after hardening, 59%. Rewording tricks the defence has never seen still win 86% of the time, so the attacker ships inside the app and the advice is to be careful with any message asking for money, codes or an app.
+
+The first two tables below are without the local AI.
 
 | Blind set | First run: scams caught | First run: genuine flagged | Now: scams caught | Now: genuine flagged |
 |---|---:|---:|---:|---:|
@@ -55,7 +58,21 @@ Every test message is quoted word for word on a public page (news reports, polic
 
 On blind set 1, the first run reported 14 caught; two were for a wrong reason (masked phone numbers read as disguised letters), so 12 is the number above.
 
-**Limits.** The sets are small and almost all English. The text model is trained only on 188 messages written for this project (`data/handwritten.jsonl`) plus attacker-rewritten copies. The local AI hasn't been measured on the test sets yet: `python scripts/evaluate.py --llm` needs Ollama running.
+### With the local AI
+
+Same two sets, same current version, one run at temperature 0 ([set 1](docs/evaluation-ai-blind.md), [set 2](docs/evaluation-ai-blind2.md)). Intervals are 95% Wilson.
+
+| Both blind sets (45 scams, 41 genuine) | Without the local AI | With the local AI |
+|---|---:|---:|
+| Scams caught | 36 of 45 | 44 of 45 |
+| Genuine messages flagged | 1 of 41 | 14 of 41 |
+| "Likely scam" that really was a scam | 23 of 23 (86% to 100%) | 30 of 31 (84% to 99%) |
+| "Be careful" that really was a scam | 13 of 14 (67% to 99%) | 14 of 27 (34% to 69%) |
+| "No scam signs found" that was a scam | 9 of 49 (10% to 31%) | 1 of 28 (1% to 18%) |
+
+**The local AI (`qwen2.5:3b`) is a trade-off, not an upgrade.** It caught 8 more scams (stock tips, a SIM "upgrade", a free-subscription offer and others) but pushed 13 more genuine messages into a warning: bank KYC, card and mandate alerts, CERT-In advisories and similar official messages, one of them up to "Likely scam". It threw away 5 of its own 85 quotes because they failed the check, but a quote that passes only proves the words are in the message, not that the AI read them correctly. And since the AI can only raise a score, it can add false alarms and never remove one. A typical answer took 1.5 seconds on a laptop GPU (RTX 4050).
+
+**Limits.** The sets are small and almost all English. The text model is trained only on 188 messages written for this project (`data/handwritten.jsonl`) plus attacker-rewritten copies. With the local AI on, about a third of the genuine test messages got a warning (14 of 41), so it suits someone who would rather check twice than miss a scam. Satark turns it on by itself when Ollama is running; `SATARK_LOCAL_AI=off` turns it off.
 
 ## Run it
 
@@ -89,7 +106,7 @@ ollama pull qwen2.5:3b
 python -m satark.server
 ```
 
-Satark finds Ollama on its own. Any chat model works: set `SATARK_LLM_MODEL` (for example `qwen2.5:7b`), and `SATARK_LLM_TIMEOUT` in seconds (default 25). Without Ollama, Satark runs on its rules and text model, and says so under "How Satark decided".
+Satark finds Ollama on its own and uses it. That catches more scams and raises far more false alarms (see [With the local AI](#with-the-local-ai)); start the server with `SATARK_LOCAL_AI=off` to leave it off. Any chat model works: set `SATARK_LLM_MODEL` (for example `qwen2.5:7b`), and `SATARK_LLM_TIMEOUT` in seconds (default 25). Without Ollama, Satark runs on its rules and text model, and says so under "How Satark decided".
 
 ### On your phone
 

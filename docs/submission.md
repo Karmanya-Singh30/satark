@@ -44,7 +44,7 @@ It runs on a laptop with no internet connection and no paid API. The phone share
 
 ## How we built it
 
-Satark has four layers. The README measures the first three on their own; the local AI still needs its run on a laptop with Ollama.
+Satark has four layers, each measured on the test sets.
 
 1. **Clean-up step.** Folds look-alike letters, small capitals, accent marks, emoji and invisible characters wedged inside words, digits used as letters, spaced-out letters, SMS shorthand, vowel-dropped and misspelt key words, and words broken up with dots back into plain text, while keeping a map to the original characters so the highlights land on the words the person actually received.
 2. **Rule evidence.** Link forensics (brand names on someone else's domain, misspellings, look-alike-letter copies of official sites, official names used as a decoy prefix, `user@host` tricks, raw IPs, shorteners, free hosting, `.apk` downloads), 28 tactic detectors in English, Hinglish and Hindi (digital arrest, sextortion, fake scheme fees, "send me the OTP you just got", KYC and PAN update requests, stock tips, fake loans, "money sent by mistake", the UPI "enter your PIN to receive money" trick, remote-control apps, fake electricity bills, OTP requests, task-based jobs and more), and a sender check (a "bank" message from a 10-digit mobile number). Warnings such as "do not share your OTP" are recognised as warnings, not requests.
@@ -70,7 +70,8 @@ Every test message is quoted word for word on a public page: news reports, polic
 
 - **Real scam alerts, collected last:** 17 messages quoted in police, bank and PIB Fact Check alerts, including ones that cost victims ₹25,515 and ₹9.16 lakh. Satark flagged all 17. Many reuse templates seen earlier; of the 7 that don't, it flagged 7. This set has no genuine messages, so it measures catches only.
 - **Blind tests** (two sets gathered after the version under test was finished, first run; each message's collection date is in the data files): 28 of 45 scams caught (62%), 5 of 41 genuine messages flagged (12%). One honest correction: the first run on set 1 said 14 caught, but two of those were for a wrong reason (masked phone numbers read as disguised letters), so I report 12.
-- **Now**, after fixing what those sets showed (no longer blind): 36 of 45 scams caught and 1 of 41 genuine flagged. On both sets together, "Likely scam" was right 23 of 23 times (95% interval 86% to 100%); 9 of 49 messages marked "No scam signs found" were scams.
+- **Now, without the local AI**, after fixing what those sets showed (no longer blind): 36 of 45 scams caught and 1 of 41 genuine flagged. On both sets together, "Likely scam" was right 23 of 23 times (95% interval 86% to 100%); 9 of 49 messages marked "No scam signs found" were scams.
+- **With the local AI** (`qwen2.5:3b`): 44 of 45 caught, but 14 of 41 genuine messages flagged (13 more than without it), and "Likely scam" was right 30 of 31 times. It threw away 5 of 85 quotes. So it is a trade-off: more scams caught, far more false alarms. It is optional and can be turned off.
 - **Disguises:** on blind set 2, rewriting scams with look-alike letters, invisible characters, digits for letters, spaced-out letters, or emoji and accents inside words drops catches to 40–76% without the clean-up step; with it, 84–92%. These disguises use the same letter tables as the clean-up step, so this shows the step works; the red team below tests tricks it wasn't built for.
 - **Red team:** the first attack reworded 95% of caught scams past Satark within 5 edits; after hardening, 59%. Rewording tricks the defence has never seen still get through 86% of the time (88% on the real alerts). I report that number because it is the honest one, and it is why the attacker ships inside the app.
 - **Highlights:** blanking a flagged scam's highlighted words drops it to "No scam signs found" in 74 of 75 cases; blanking other words almost never does (1%).
@@ -87,7 +88,7 @@ The sets are small and almost entirely English. The README lists every number, h
 ## Accomplishments that we're proud of
 
 - Every verdict points at the exact words behind it, including inside disguised text.
-- The local AI is useful without being trusted blindly: it must prove each claim with a quote from the message.
+- We measured our own AI layer and report that it costs false alarms: quoting the message stops invented evidence, not misreading.
 - A scam checker that attacks itself in front of the user and admits when it loses.
 - 108 automated tests, including one for every bypass and miss found in review, plus page checks for the web app.
 
@@ -104,10 +105,6 @@ A scam checker is only as good as its worst false alarm, because people stop tru
 ## Built during ForgeHacks
 
 All of Satark (code, training corpus, test sets and evaluation) was built from 21 December 2026, after building opened.
-
-## Still to measure
-
-The local AI's effect on the test sets: `python scripts/evaluate.py --llm` (needs Ollama). TODO: paste its table here after running it on the laptop.
 
 ## Built with
 

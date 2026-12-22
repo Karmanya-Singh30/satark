@@ -18,7 +18,7 @@ Every test message is quoted word for word on a public page: news reports, polic
 
 On blind set 1, the first run reported 14 caught. Two were caught for a wrong reason (masked phone numbers such as `07XXXXXXX21` read as disguised letters); after fixing that bug it was 12, and 12 is the number above.
 
-**Now** (`scripts/evaluate.py`; these sets were used to find fixes, so they are no longer blind):
+**Now, without the local AI** (`scripts/evaluate.py`; these sets were used to find fixes, so they are no longer blind):
 
 | Set | Scams caught | Genuine flagged |
 |---|---:|---:|
@@ -26,7 +26,7 @@ On blind set 1, the first run reported 14 caught. Two were caught for a wrong re
 | Set 1 (40) | 14 of 20 | 0 of 20 |
 | Set 2 (46) | 22 of 25 | 1 of 21 |
 
-**How much each warning level means** (`scripts/eval_explain.py`, both blind sets together, current version, 95% Wilson intervals):
+**How much each warning level means** (`scripts/eval_explain.py`, both blind sets together, current version, without the local AI, 95% Wilson intervals):
 
 | Satark said | Really a scam |
 |---|---|
@@ -35,6 +35,18 @@ On blind set 1, the first run reported 14 caught. Two were caught for a wrong re
 | No scam signs found | 9 of 49 were scams (10% to 31%) |
 
 About half of these messages are scams. In a real inbox, where most messages are genuine, each warning level would be right less often. On the first blind run, one genuine message (a police "digital arrest" awareness post) did reach "Likely scam"; a later fix taught Satark that a message made mostly of safety advice isn't a threat.
+
+**With the local AI** (`python scripts/evaluate.py --data data/blind.jsonl --llm`, and the same for `blind2.jsonl`; `qwen2.5:3b`, temperature 0, one run; `evaluation-ai-blind.md`, `evaluation-ai-blind2.md`):
+
+| Both blind sets (45 scams, 41 genuine) | Without the local AI | With the local AI |
+|---|---:|---:|
+| Scams caught | 36 of 45 | 44 of 45 |
+| Genuine messages flagged | 1 of 41 | 14 of 41 |
+| "Likely scam" that really was a scam | 23 of 23 (86% to 100%) | 30 of 31 (84% to 99%) |
+| "Be careful" that really was a scam | 13 of 14 (67% to 99%) | 14 of 27 (34% to 69%) |
+| "No scam signs found" that was a scam | 9 of 49 (10% to 31%) | 1 of 28 (1% to 18%) |
+
+**The local AI (`qwen2.5:3b`) is a trade-off, not an upgrade.** It caught 8 more scams (stock tips, a SIM "upgrade", a free-subscription offer and others) but pushed 13 more genuine messages into a warning: bank KYC, card and mandate alerts, CERT-In advisories and similar official messages, one of them up to "Likely scam". It threw away 5 of its own 85 quotes because they failed the check, but a quote that passes only proves the words are in the message, not that the AI read them correctly. And since the AI can only raise a score, it can add false alarms and never remove one. A typical answer took 1.5 seconds on a laptop GPU (RTX 4050).
 
 **Rules, text model and both together** (blind set 2, first run): rules alone caught 14 of 25 and flagged 5 of 21 genuine; the text model alone caught 21 of 25 but flagged 9 of 21; Satark caught 16 and flagged 4. The text model finds more scams but raises far more false alarms, so on its own it can never raise more than "Be careful", and only when it is very sure; every stronger warning comes with a reason you can see.
 
@@ -77,5 +89,5 @@ Each repair was general (for example, fixing misspelt key words), not a list of 
 - The sets are small (45 blind scams, 17 real alerts) and almost all English, because public pages rarely quote Hindi scam texts word for word.
 - Blind set 2 was the main set for the red-team work, and the development and blind sets are in the "Reported before" index, so none of them is blind any more. The real alerts set is the only one collected after the last change.
 - The text model is trained only on `data/handwritten.jsonl`: 188 messages written for this project, plus rewritten copies made by the attacker's first set of edit styles. Phone numbers, links, UPI IDs and amounts become placeholders before it learns. I wrote the corpus because the best-known public set, the UCI SMS Spam Collection, is general promotional spam rather than Indian scams, and the dataset sites couldn't be reached from the build environment.
-- `python scripts/evaluate.py --llm` adds the local AI: the AI on its own, Satark with it, and how many of its quotes were thrown away. It needs Ollama running.
+- The local AI's numbers come from one run of one small model. Another model, or another run, can differ.
 
