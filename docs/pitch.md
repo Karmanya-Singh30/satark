@@ -2,7 +2,7 @@
 
 Every Indian family group has seen it: "Your electricity will be cut tonight, call our officer." "Your SBI account is blocked, update PAN here." The people most likely to believe these messages are the least likely to spot a fake link, and spam filters miss them because scammers disguise the words.
 
-Satark checks a message before you act on it. Paste it, share it or upload a screenshot, and Satark names the scam, highlights the exact words that gave it away, shows where it was exposed before, and tells you what to do next, in English or Hindi, with a report draft for 1930 and a warning for your family.
+Satark checks a message before you act on it. Paste it, share it or upload a screenshot, and Satark names the scam, highlights the exact words that gave it away, shows when its wording matches a published warning, and tells you what to do next, in English or Hindi, with a report draft for 1930 and a warning for your family.
 
 It undoes the disguises scammers use, checks every link against the official sites of the banks and agencies scams copy, spots 28 Indian scam tactics and adds a trained text model. An optional local AI gives a second opinion and has to quote its evidence; it catches more scams and raises more false alarms. And Satark attacks itself: press Try to fool Satark and its own attacker rewrites the scam the way a scammer would.
 

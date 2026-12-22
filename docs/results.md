@@ -31,10 +31,10 @@ On blind set 1, the first run reported 14 caught. Two were caught for a wrong re
 | Satark said | Really a scam |
 |---|---|
 | Likely scam | 23 of 23 (86% to 100%) |
-| Be careful | 13 of 14 (67% to 99%) |
+| Be careful | 13 of 14 (69% to 99%) |
 | No scam signs found | 9 of 49 were scams (10% to 31%) |
 
-About half of these messages are scams. In a real inbox, where most messages are genuine, each warning level would be right less often. On the first blind run, one genuine message (a police "digital arrest" awareness post) did reach "Likely scam"; a later fix taught Satark that a message made mostly of safety advice isn't a threat.
+About half of these messages are scams. In a real inbox, where most messages are genuine, each warning level would be right less often. On the first run on the real-world messages (a set used for development since), one genuine message (a police "digital arrest" awareness post) did reach "Likely scam"; a later fix taught Satark that a message made mostly of safety advice isn't a threat.
 
 **With the local AI** (`python scripts/evaluate.py --data data/blind.jsonl --llm`, and the same for `blind2.jsonl`; `qwen2.5:3b`, temperature 0, one run; `evaluation-ai-blind.md`, `evaluation-ai-blind2.md`):
 
@@ -43,7 +43,7 @@ About half of these messages are scams. In a real inbox, where most messages are
 | Scams caught | 36 of 45 | 44 of 45 |
 | Genuine messages flagged | 1 of 41 | 14 of 41 |
 | "Likely scam" that really was a scam | 23 of 23 (86% to 100%) | 30 of 31 (84% to 99%) |
-| "Be careful" that really was a scam | 13 of 14 (67% to 99%) | 14 of 27 (34% to 69%) |
+| "Be careful" that really was a scam | 13 of 14 (69% to 99%) | 14 of 27 (34% to 69%) |
 | "No scam signs found" that was a scam | 9 of 49 (10% to 31%) | 1 of 28 (1% to 18%) |
 
 **The local AI (`qwen2.5:3b`) is a trade-off, not an upgrade.** It caught 8 more scams (stock tips, a SIM "upgrade", a free-subscription offer and others) but pushed 13 more genuine messages into a warning: bank KYC, card and mandate alerts, CERT-In advisories and similar official messages, one of them up to "Likely scam". It threw away 5 of its own 85 quotes because they failed the check, but a quote that passes only proves the words are in the message, not that the AI read them correctly. And since the AI can only raise a score, it can add false alarms and never remove one. A typical answer took 1.5 seconds on a laptop GPU (RTX 4050).
@@ -75,12 +75,14 @@ Disguised messages can score higher than plain ones because the disguise is itse
 | Same attack styles now | 13 of 22 (59%) |
 | New styles found in review (partial vowel drops, letter swaps, split words), before their repair | 17 of 22 (77%) |
 | Same styles now | 13 of 22 (59%) |
+| Second batch found in review (dots inside words, doubled letters), before their repair | 16 of 22 (73%) |
+| Same styles now | 15 of 22 (68%) |
 | Styles still never seen by the defence (spaces inside words, a different synonym list) | 19 of 22 (86%) |
 | Same unseen styles on the real alerts | 15 of 17 (88%) |
 
 Each repair was general (for example, fixing misspelt key words), not a list of the attacker's rewrites, and once a style was used to build a repair its later number stops counting as a held-out test. The last two rows are the honest picture: new rewording tricks usually get through. That is why the attacker ships with the app, and why Satark's advice is to treat any message asking for money, codes or an app with care whatever the verdict says.
 
-**Reported before** (`satark/provenance.py`, `evaluation-provenance.md`). When a warning's wording closely matches a scam already published by a fact-checker or the police, Satark names the source and date and links to the report. This never changes the score. Tested with each set left out of the index, it found a match for 6 of 90 scams; with the full index the app uses, no genuine message reaches the threshold (the closest scores 0.51 against a cut-off of 0.55), but that cut-off was tuned on these same sets.
+**Reported before** (`satark/provenance.py`, `evaluation-provenance.md`). When a warning's wording closely matches a scam already published by a fact-checker or the police, Satark names the source and date and links to the report. This never changes the score. Tested with each set left out of the index, it found a match for 7 of 90 scams; with the full index the app uses, no genuine message reaches the threshold (the closest scores 0.51 against a cut-off of 0.55), but that cut-off was tuned on these same sets.
 
 **Screenshots.** Satark can read a screenshot of a message offline (RapidOCR). On generated chat-bubble screenshots of blind set 2 it gave the same verdict as the typed text for 43 of 46 messages, but flagged 19 of 25 scams instead of 22: a misread letter can break a key word (`evaluation-screenshots.md`).
 

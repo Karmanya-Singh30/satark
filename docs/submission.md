@@ -18,7 +18,7 @@ AI + Cybersecurity
 
 ## Links
 
-- Code: TODO (GitHub link)
+- Code: https://github.com/Karmanya-Singh30/satark
 - Demo video: TODO (YouTube link)
 - Try it: TODO (Render link, if you deploy it)
 
@@ -60,7 +60,7 @@ The web app is plain HTML, CSS and JavaScript served by FastAPI, with a strict C
 - A trained text model (word and character patterns, logistic regression) that scores the wording and shows which words pushed it towards "scam".
 - A learned blend of the rule evidence and that score, trained so it never sees a score the model gave a message it was trained on.
 - A local language model as a second opinion. Its claims are checked against the message text, and by design it can only add evidence, never remove it.
-- A search-based attacker (beam search over rewrites) that hunts for the fewest changes that make Satark miss a scam. Its rewrites of the training messages are also added to the text model's training data.
+- A search-based attacker that hunts for the fewest changes that make Satark miss a scam. Its rewrites of the training messages are also added to the text model's training data.
 
 To check the AI parts, I also measure whether the highlighted words really carry each verdict (blank them out and re-check) and compare the rules, the text model, the local AI and the full system on the same sets.
 
@@ -68,13 +68,13 @@ To check the AI parts, I also measure whether the highlighted words really carry
 
 Every test message is quoted word for word on a public page: news reports, police and government advisories, bank warnings and fact-checks. None is used for training.
 
-- **Real scam alerts, collected last:** 17 messages quoted in police, bank and PIB Fact Check alerts, including ones that cost victims ₹25,515 and ₹9.16 lakh. Satark flagged all 17. Many reuse templates seen earlier; of the 7 that don't, it flagged 7. This set has no genuine messages, so it measures catches only.
+- **Real scam alerts, collected last:** 17 messages quoted in police, bank and PIB Fact Check alerts, including ones that cost victims ₹25,515 and ₹9.16 lakh. Satark flagged all 17. 10 of the 17 reuse templates seen earlier; of the 7 that don't, it flagged 7. This set has no genuine messages, so it measures catches only.
 - **Blind tests** (two sets gathered after the version under test was finished, first run; each message's collection date is in the data files): 28 of 45 scams caught (62%), 5 of 41 genuine messages flagged (12%). One honest correction: the first run on set 1 said 14 caught, but two of those were for a wrong reason (masked phone numbers read as disguised letters), so I report 12.
 - **Now, without the local AI**, after fixing what those sets showed (no longer blind): 36 of 45 scams caught and 1 of 41 genuine flagged. On both sets together, "Likely scam" was right 23 of 23 times (95% interval 86% to 100%); 9 of 49 messages marked "No scam signs found" were scams.
 - **With the local AI** (`qwen2.5:3b`): 44 of 45 caught, but 14 of 41 genuine messages flagged (13 more than without it), and "Likely scam" was right 30 of 31 times. It threw away 5 of 85 quotes. So it is a trade-off: more scams caught, far more false alarms. It is optional and can be turned off.
-- **Disguises:** on blind set 2, rewriting scams with look-alike letters, invisible characters, digits for letters, spaced-out letters, or emoji and accents inside words drops catches to 40–76% without the clean-up step; with it, 84–92%. These disguises use the same letter tables as the clean-up step, so this shows the step works; the red team below tests tricks it wasn't built for.
-- **Red team:** the first attack reworded 95% of caught scams past Satark within 5 edits; after hardening, 59%. Rewording tricks the defence has never seen still get through 86% of the time (88% on the real alerts). I report that number because it is the honest one, and it is why the attacker ships inside the app.
-- **Highlights:** blanking a flagged scam's highlighted words drops it to "No scam signs found" in 74 of 75 cases; blanking other words almost never does (1%).
+- **Disguises:** on blind set 2, rewriting scams with look-alike letters, invisible characters, digits for letters, spaced-out letters, or emoji and accents inside words drops catches to 40–76% without the clean-up step; with it, 84–92% (on set 1, 60–65% rises to 70%). These disguises use the same letter tables as the clean-up step, so this shows the step works; the red team below tests tricks it wasn't built for.
+- **Red team:** the first attack reworded 95% of caught scams past Satark within 5 edits; after hardening against the styles it was shown, 59% to 68%. Rewording tricks the defence has never seen still get through 86% of the time (88% on the real alerts). That is why the attacker ships inside the app.
+- **Highlights:** blanking a flagged scam's highlighted words drops it to "No scam signs found" in 74 of 75 cases; blanking other words almost never does (1%). The rules are built from those words, so part of this is by construction; the README also gives the text model's own result.
 
 The sets are small and almost entirely English. The README lists every number, how it was made, and which sets are no longer blind.
 
@@ -83,7 +83,7 @@ The sets are small and almost entirely English. The README lists every number, h
 - **Data.** I found no public, labelled set of Indian scam messages that I could use, so I wrote a training corpus by hand and built two test sets from verbatim quotes on 70+ public pages. Keeping the blind set untouched until the end was the hardest discipline.
 - **False alarms on genuine messages.** Bank OTPs say "do not share your OTP", government reminders say "Urgent", and telecom advisories describe scams in detail. I had to teach Satark the difference between a warning and a request without opening a loophole: my first version let a scam clear itself by adding "SBI never asks for OTP", which a reviewer caught.
 - **Hindi.** Devanagari uses joining characters and vowel signs that my first clean-up step mistook for tricks.
-- **Not fooling myself.** A cold reviewer found that my first red-team result mostly showed the defence copying the attacker's own word lists, and that some fix words came from a test set. I removed those words, added attack styles the defence had never seen, and report how often they still win.
+- **Testing the test.** A second review found that my first red-team result mostly showed the defence copying the attacker's own word lists, and that some fix words came from a test set. I removed those words, added attack styles the defence had never seen, and report how often they still win.
 
 ## Accomplishments that we're proud of
 

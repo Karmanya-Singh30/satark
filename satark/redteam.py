@@ -133,7 +133,7 @@ def _drop_vowels(word: str) -> str:
 # kept out of FAMILIES and out of scripts/train.py, so they measure how the defence
 # copes with tricks it has never seen.
 # Rounds of the arms race, recorded so no number is passed off as a held-out test:
-# - half_vowel, letter_swap, split_word: unseen until a cold review found they fooled
+# - half_vowel, letter_swap, split_word: unseen until a second review found they fooled
 #   Satark 77% of the time; general misspelling repair was added after.
 # - dot_inside, double_letter: written next and fooled it 73% of the time; repair for
 #   words broken up with punctuation was added after.
