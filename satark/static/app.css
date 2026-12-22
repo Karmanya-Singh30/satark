@@ -77,6 +77,8 @@ textarea:focus-visible, input:focus-visible {
 }
 textarea + .field-error, textarea { margin-bottom: 16px; }
 .field-error { color: var(--danger); font-size: 0.875rem; margin-top: -8px; margin-bottom: 16px; }
+/* Classes that set display would otherwise override the hidden attribute. */
+[hidden] { display: none !important; }
 .check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin-bottom: 16px; }
 .check input { width: 18px; height: 18px; accent-color: var(--a-600); }
 

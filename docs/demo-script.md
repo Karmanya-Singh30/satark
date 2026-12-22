@@ -27,13 +27,13 @@ Before recording:
 
 "This is Satark. I long-press the message, tap Share, pick Satark, and it's checked. Likely scam: a fake electricity or gas bill. It threatens a power cut tonight and rushes you to act. Every reason points at the exact words."
 
-[Tap a highlighted phrase; the matching reason is outlined.]
+[Scroll to the message and tap a highlighted phrase; the matching reason is outlined.]
 
 **0:40 to 1:00. What to do next**
 
-[Scroll to Reported before, then What to do, then tap हिंदी]
+[Show What to do under the verdict, scroll to Reported before, then tap हिंदी]
 
-"It even shows where a scam worded like this was exposed before, with the date and a link. Then it tells you what to do: don't call, check your bill in the official app, and if you already paid, call 1930. It drafts the report and a warning for family. And all of it works in Hindi."
+"It tells you what to do: don't call, check your bill in the official app, and if you already paid, call 1930. It even shows where a scam worded like this was exposed before, with the date and a link. It drafts the report and a warning for family. And all of it works in Hindi."
 
 **1:00 to 1:25. Disguises**
 
