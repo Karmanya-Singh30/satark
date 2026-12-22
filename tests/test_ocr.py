@@ -43,3 +43,12 @@ def test_blank_image_is_refused_politely():
     Image.new("RGB", (200, 200), "white").save(buf, "PNG")
     r = client.post("/api/check-image", files={"image": ("b.png", buf.getvalue(), "image/png")})
     assert r.status_code == 422 and "No text" in r.json()["detail"]
+
+
+def test_small_text_keeps_its_spaces():
+    img = Image.new("RGB", (720, 300), "white")
+    ImageDraw.Draw(img).text((20, 60), "Your electricity will be cut tonight.\nCall 9123400005 immediately.",
+                             fill="black", font=ImageFont.load_default(size=28))
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    assert "electricity will be cut tonight" in ocr.read_text(buf.getvalue())

@@ -84,7 +84,7 @@ Each repair was general (for example, fixing misspelt key words), not a list of 
 
 **Reported before** (`satark/provenance.py`, `evaluation-provenance.md`). When a warning's wording closely matches a scam already published by a fact-checker or the police, Satark names the source and date and links to the report. This never changes the score. Tested with each set left out of the index, it found a match for 7 of 90 scams; with the full index the app uses, no genuine message reaches the threshold (the closest scores 0.51 against a cut-off of 0.55), but that cut-off was tuned on these same sets.
 
-**Screenshots.** Satark can read a screenshot of a message offline (RapidOCR). On generated chat-bubble screenshots of blind set 2 it gave the same verdict as the typed text for 43 of 46 messages, but flagged 20 of 25 scams instead of 22: a misread letter can break a key word (`evaluation-screenshots.md`).
+**Screenshots.** Satark can read a screenshot of a message offline (RapidOCR). On generated chat-bubble screenshots of blind set 2, drawn in DejaVu Sans, it gave the same verdict as the typed text for 45 of 46 messages and flagged the same 22 of 25 scams; a misread letter can still break a key word (`evaluation-screenshots.md`).
 
 **Limits of these numbers.**
 
