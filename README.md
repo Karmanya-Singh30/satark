@@ -2,6 +2,8 @@
 
 **Check a message before you act on it.** Satark reads a suspicious SMS or WhatsApp message, finds the scam tricks in it, highlights the exact words, and tells you what to do next, in English and Hindi. It runs offline on an ordinary laptop; using it from a phone needs a copy hosted over HTTPS.
 
+![Satark flagging a fake electricity bill SMS, with the risky phrases highlighted](docs/screenshot.png)
+
 *Satark* (सतर्क) means "alert" in Hindi.
 
 Built for ForgeHacks December 2026, AI + Cybersecurity track.
@@ -125,7 +127,7 @@ python scripts/eval_provenance.py # "Reported before" matches
 python scripts/train.py           # retrain the text model and the fusion weights
 ```
 
-`scripts/ui_test.mjs` checks the web page in jsdom (`npm install jsdom`, then run it with the server on port 8000).
+`scripts/ui_test.mjs` checks the web page in jsdom (`npm install jsdom`, then run it against a server on port 8000 started with `SATARK_LOCAL_AI=off`, since it does not wait for the AI).
 
 ## How it works
 
