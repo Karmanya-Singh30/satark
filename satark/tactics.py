@@ -47,7 +47,7 @@ class Protective:
 
 # Words that, just before a credential word, mean the message is warning you.
 _NEGATION = re.compile(
-    r"(?<!\S)(?:do\s*not|don['’]?t|dont|never|not\s+to|must\s+not|should\s+not|avoid|na|mat|nahi|kabhi\s+(?:bhi\s+)?(?:na|mat)|"
+    r"(?<!\S)(?:(?:do\s*not|don['’]?t|dont)\s+need\s+to|do\s*not|don['’]?t|dont|never|not\s+to|must\s+not|should\s+not|avoid|na|mat|nahi|kabhi\s+(?:bhi\s+)?(?:na|mat)|"
     r"नहीं|न|मत)\s+(?:ever\s+|please\s+|kabhi\s+|bhi\s+)?$"
 )
 _NEGATION_INSIDE = re.compile(r"(?:\bdo\s*not\b|\bdon['’]?t\b|\bnever\b|\bmat\b|\bnahi\b|\bna\b|(?<!\S)न(?!\S)|मत)")
@@ -213,7 +213,7 @@ TACTICS: list[Tactic] = [
         "कंपनियाँ बैंक की जानकारी नौकरी शुरू होने के बाद अपने पोर्टल या दफ़्तर में लेती हैं। कुछ भी भेजने से पहले कंपनी को उसकी आधिकारिक वेबसाइट पर जाँचें।",
         [
             # English: the verb must sit next to "your", so "we will send Rs 500 to your account" is not a request
-            rf"(?<!need to )\b(?:share|send|provide|submit|give|forward|reply\s+with|need|require)\s+(?:(?:us|me)\s+(?:with\s+)?)?(?:(?:your|ur)\s+(?:(?!to\b)[^\s.!?]+\s+){{0,4}}?{BANK}|bank\s+(?:account\s+)?details)(?!\w*(?:\s+(?:account|details?|numbers?|info\w*))*\s*(?:on|in|through|via)\s+(?:the|our)\s+(?:employee|hr|payroll)\s+portal\b)",
+            rf"\b(?:share|send|provide|submit|give|forward|reply\s+with|need|require)\s+(?:(?:us|me)\s+(?:with\s+)?)?(?:(?:your|ur)\s+(?:(?!to\b)[^\s.!?]+\s+){{0,4}}?{BANK}|bank\s+(?:account\s+)?details)(?!\w*(?:\s+(?:account|details?|numbers?|info\w*))*\s*(?:on|in|through|via)\s+(?:the|our)\s+(?:employee|hr|payroll)\s+portal\b)",
             # Hinglish: "apna bank details ... bhejiye" (imperatives only: "bhej di hai" means already sent)
             rf"\b(?:apn[aei]|aapk[aei])\s+(?:[^\s.!?]+\s+){{0,4}}?{BANK}(?:\s+(?!(?:mat|na|nahi)\b)[^\s.!?]+){{0,5}}?\s+(?:bhej(?:o|e|iye|en|ein|\s*(?:do|de|den|dijiye)|na\s+(?:hoga|padega|hai))\b|bata(?:o|iye|ye|en|ein|\s*(?:do|dijiye|den))\b|(?:share|send)\s*(?:kare|karo|karein|karen|kijiye|kar\s*do)\b|de\s*do\b|dijiye\b)",
             # Hindi

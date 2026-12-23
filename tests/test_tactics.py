@@ -93,6 +93,8 @@ def test_ordinary_bank_messages_are_not_job_scams(message):
 # Cases found by the review of the fake-job rule
 @pytest.mark.parametrize("message", [
     "Job ke liye aapko apna bank details bhejna hoga.",
+    "You are selected. You need to share your bank details to confirm your job.",
+    "Congratulations, you are hired. You will need to provide your bank account number today.",
     "आपका चयन हो गया है। आपको अपना बैंक खाता नंबर भेजना होगा।",
     "आपका चयन हो गया है। अपना बैंक खाता नंबर भेज दीजिये।",
     "You are hired. Share your bank details on WhatsApp, the HR portal is down.",
