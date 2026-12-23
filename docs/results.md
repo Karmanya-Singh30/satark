@@ -1,6 +1,6 @@
 # Satark: full results
 
-Every number here is reproduced by the script named next to it, except where a section says otherwise. The README has the short version.
+Current figures are reproduced by the script named next to them, except where a section says otherwise. First-run and before-hardening figures came from earlier versions of the code, and git history cannot prove which sets were unseen. The README has the short version.
 
 ## Results
 
