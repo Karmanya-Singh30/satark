@@ -24,7 +24,7 @@
     <text x="305" y="276" text-anchor="middle" fill="#5d6678">a map to the original</text>
     <text x="545" y="66" text-anchor="middle" font-weight="600">Link checks</text>
     <text x="545" y="86" text-anchor="middle" fill="#5d6678">42 brands, .gov.in, .bank.in</text>
-    <text x="545" y="156" text-anchor="middle" font-weight="600">28 tactic detectors</text>
+    <text x="545" y="156" text-anchor="middle" font-weight="600">29 tactic detectors</text>
     <text x="545" y="176" text-anchor="middle" fill="#5d6678">English, Hinglish, Hindi</text>
     <text x="545" y="246" text-anchor="middle" font-weight="600">Sender check</text>
     <text x="545" y="266" text-anchor="middle" fill="#5d6678">bank name, mobile number?</text>
