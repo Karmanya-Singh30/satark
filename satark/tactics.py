@@ -493,14 +493,28 @@ def _negated(text: str, start: int, end: int | None = None) -> bool:
     return False
 
 
+# "We never ask for fees, just share your bank details": the safety line ends where the ask starts.
+_PIVOT = re.compile(
+    r"[,;:–—-]\s*(?:(?:just|simply|please|kindly)\s+|but\s+(?:please\s+|kindly\s+|you\s+(?:just\s+)?(?:need|have)\s+to\s+))"
+    r"(?:please\s+|kindly\s+)?(?:share|send|submit|provide|give|pay|transfer|deposit)\b"
+    # Handover codes given to a driver or courier are genuine.
+    r"(?![^.!?\n]{0,60}\b(?:with|to)\s+(?:the\s+|your\s+|our\s+)?"
+    r"(?:driver|captain|rider|courier|delivery\s+(?:partner|agent|boy|executive|person))\b)",
+    re.I,
+)
+
+
 def find_tactics(folded: Folded) -> tuple[list[Hit], list[Protective]]:
     text = folded.text
     hits: list[Hit] = []
     protective: list[Protective] = []
+    prot_ranges: list[tuple[int, int]] = []
     for m in _PROTECTIVE.finditer(text):
-        s, e = folded.span(m.start(), m.end())
+        pivot = _PIVOT.search(text, m.start(), m.end())
+        end = pivot.start() if pivot else m.end()
+        prot_ranges.append((m.start(), end))
+        s, e = folded.span(m.start(), end)
         protective.append(Protective(folded.original[s:e], (s, e)))
-    prot_ranges = [(m.start(), m.end()) for m in _PROTECTIVE.finditer(text)]
 
     for tactic, patterns, context in _COMPILED:
         if context is not None and not context.search(text):

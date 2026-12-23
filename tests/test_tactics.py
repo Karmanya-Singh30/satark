@@ -124,3 +124,22 @@ def test_hiring_messages_without_a_request_are_not_flagged(message):
 def test_not_needing_documents_does_not_hide_an_otp_request():
     r = Checker(use_llm=False).check("You don't need to send any documents, just share the OTP you received.")
     assert "credential_request" in [e.code for e in r.evidence]
+
+
+@pytest.mark.parametrize("text", [
+    "We never ask for fees, just share your bank details to confirm your job.",
+    "We never ask for fees, please share your bank details to confirm your delivery job.",
+    "HR: We never ask for any fee, but you need to share your bank details to confirm your job.",
+])
+def test_safety_wording_does_not_cover_the_ask_after_it(text):
+    assert "job_bank_details" in {h.code for h in find_tactics(fold(text))[0]}
+
+
+@pytest.mark.parametrize("text", [
+    "HR: We never ask for fees or bank details for any job.",
+    "We never ask for OTP on call, just share the OTP with the courier agent at your door.",
+    "Never share your OTP with anyone, just delete such messages.",
+    "We never ask for OTP on call, only share the OTP with the delivery partner.",
+])
+def test_genuine_safety_lines_stay_quiet(text):
+    assert not find_tactics(fold(text))[0]
