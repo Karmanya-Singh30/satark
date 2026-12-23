@@ -104,7 +104,7 @@ def test_ordinary_bank_messages_are_not_job_scams(message):
     "You are appointed at Infosys. Share your bank details.",
 ])
 def test_reworded_fake_job_bank_requests_are_flagged(message):
-    assert "job_bank_details" in [e.code for e in Checker().check(message).evidence]
+    assert "job_bank_details" in [e.code for e in Checker(use_llm=False).check(message).evidence]
 
 
 @pytest.mark.parametrize("message", [
@@ -119,8 +119,8 @@ def test_reworded_fake_job_bank_requests_are_flagged(message):
     "HR: Please submit your bank details on the employee portal by Friday.",
 ])
 def test_hiring_messages_without_a_request_are_not_flagged(message):
-    assert "job_bank_details" not in [e.code for e in Checker().check(message).evidence]
+    assert "job_bank_details" not in [e.code for e in Checker(use_llm=False).check(message).evidence]
 
 def test_not_needing_documents_does_not_hide_an_otp_request():
-    r = Checker().check("You don't need to send any documents, just share the OTP you received.")
+    r = Checker(use_llm=False).check("You don't need to send any documents, just share the OTP you received.")
     assert "credential_request" in [e.code for e in r.evidence]
