@@ -88,3 +88,28 @@ def test_fake_job_bank_details_is_flagged(message):
 ])
 def test_ordinary_bank_messages_are_not_job_scams(message):
     assert "job_bank_details" not in [e.code for e in Checker(use_llm=False).check(message).evidence]
+
+
+# Cases found by the review of the fake-job rule
+@pytest.mark.parametrize("message", [
+    "Job confirm. Apna bank details bhejiye nahi to offer cancel.",
+    "आपका चयन हो गया है। अपने बैंक की जानकारी भेजें।",
+    "Job confirmed. Provide us with your bank details.",
+    "You are appointed at Infosys. Share your bank details.",
+])
+def test_reworded_fake_job_bank_requests_are_flagged(message):
+    assert "job_bank_details" in [e.code for e in Checker().check(message).evidence]
+
+
+@pytest.mark.parametrize("message", [
+    "नौकरी के नाम पर अपना बैंक खाता नंबर किसी को नहीं बताएं।",
+    "एचआर: आपका वेतन आपके बैंक खाते में भेज दिया गया है।",
+    "HR: aapki salary aapke account number 1234 me bhej di hai",
+    "HR: We will share your offer letter tomorrow. Bank details are collected after joining.",
+    "You don't need to share your bank details for this job.",
+    "Fraudsters posing as HR ask you to share your bank details.",
+    "Great job on the painting! Send me your account number, I'll pay today.",
+    "HR: Please submit your bank details on the employee portal by Friday.",
+])
+def test_hiring_messages_without_a_request_are_not_flagged(message):
+    assert "job_bank_details" not in [e.code for e in Checker().check(message).evidence]

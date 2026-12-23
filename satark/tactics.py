@@ -213,15 +213,15 @@ TACTICS: list[Tactic] = [
         "कंपनियाँ बैंक की जानकारी नौकरी शुरू होने के बाद अपने पोर्टल या दफ़्तर में लेती हैं। कुछ भी भेजने से पहले कंपनी को उसकी आधिकारिक वेबसाइट पर जाँचें।",
         [
             # English: the verb must sit next to "your", so "we will send Rs 500 to your account" is not a request
-            rf"\b(?:share|send|provide|submit|give|forward|reply\s+with|need|require)\s+(?:(?:us|me)\s+)?(?:(?:your|ur)\s+(?:(?!to\b)\S+\s+){{0,4}}?{BANK}|bank\s+(?:account\s+)?details)",
-            # Hinglish: "apna bank details ... bhejiye"
-            rf"\b(?:apn[aei]|aapk[aei])\s+(?:\S+\s+){{0,4}}?{BANK}(?:\s+\S+){{0,5}}?\s+(?:bhej\w*|bata\w*|share|send|de\s*do|dijiye)",
+            rf"\b(?:share|send|provide|submit|give|forward|reply\s+with|need|require)\s+(?:(?:us|me)\s+(?:with\s+)?)?(?:(?:your|ur)\s+(?:(?!to\b)[^\s.!?]+\s+){{0,4}}?{BANK}|bank\s+(?:account\s+)?details)(?![^.!?\n]{{0,40}}\b(?:employee|hr|payroll)\s+portal\b)",
+            # Hinglish: "apna bank details ... bhejiye" (imperatives only: "bhej di hai" means already sent)
+            rf"\b(?:apn[aei]|aapk[aei])\s+(?:[^\s.!?]+\s+){{0,4}}?{BANK}(?:\s+(?!(?:mat|na|nahi)\b)[^\s.!?]+){{0,5}}?\s+(?:bhej(?:o|e|iye|en|ein|\s*(?:do|de|den|dijiye))\b|bata(?:o|iye|ye|en|ein|\s*(?:do|dijiye|den))\b|(?:share|send)\s*(?:kare|karo|karein|karen|kijiye|kar\s*do)\b|de\s*do\b|dijiye\b)",
             # Hindi
-            r"(?:बैंक\s+(?:खाता|खाते|अकाउंट|डिटेल|विवरण|जानकारी)|खाता\s+(?:नंबर|संख्या|विवरण)|अकाउंट\s+नंबर)\S*(?:\s+\S+){0,6}?\s+(?:भेज|बता|दें|दीजिए|साझा\s+करें|शेयर\s+करें)",
+            r"(?:बैंक\s+(?:(?:खाता|खाते|अकाउंट)\s+)?(?:(?:की|का)\s+)?(?:खाता|खाते|अकाउंट|डिटेल|विवरण|जानकारी|नंबर)|खाता\s+(?:नंबर|संख्या|विवरण)|अकाउंट\s+नंबर)[^\s.!?।]*(?:\s+(?!(?:नहीं|ना|मत|न)(?!\S))[^\s.!?।]+){0,6}?\s+(?:भेजें|भेजिए|भेजिये|भेजो|भेज\s+(?:दें|दीजिए|दो)|बताएं|बताएँ|बताइए|बताओ|दें|दीजिए|साझा\s+करें|शेयर\s+करें)",
         ],
         negatable=True,
-        # only in a message about a job: friends and landlords ask for account numbers too
-        context=r"(?<!\d)(?<!\d )\bhr\b|\b(?:selected|selection|shortlisted|hired|hiring|recruit\w*|offer\s+letter|joining|resume|candidate|job|interview|vacancy|naukri)\b|नौकरी|चयन|भर्ती|इंटरव्यू|एचआर",
+        # only in a message about being hired: friends, landlords and payroll teams ask for account numbers too
+        context=r"(?<!\d)(?<!\d )\bhr\b|\b(?:selected|selection|shortlisted|hired|hiring|recruit\w*|appointed|offer\s+letter|joining|resume|candidate|(?<!good )(?<!great )(?<!nice )job|interview|vacancy|naukri)\b|नौकरी|चयन|भर्ती|इंटरव्यू|एचआर",
     ),
     Tactic(
         "task_job", "Offers easy money for online tasks", 0.5,
@@ -464,6 +464,8 @@ _PROTECTIVE = re.compile(
     rf"|\bthere\s+is\s+no\s+(?:such\s+thing\s+as\s+)?(?:a\s+)?digital\s+arrest{SENT}"
     rf"|(?:^|(?<=[.!?\n:]))\s*(?:never|don'?t|do\s+not)\s+(?:respond|reply|click|pay|share|open|download|call\s+back|give|disclose|believe|trust)\b{SENT}"
     rf"|\b(?:rbi|government|governor|bank|banks)\b[^.!?\n।]{{0,40}}\bnever\s+(?:sends?|asks?|calls?)\b{SENT}"
+    rf"|\b(?:fraudsters?|scammers?)\b[^.!?\n]{{0,40}}\bask\w*\b[^.!?\n]{{0,30}}\bbank\s+(?:account\s+)?details"
+    rf"|\b(?:don'?t|do\s+not)\s+need\s+to\s+(?:share|send|provide)\b{SENT}"
     rf"|\b(?:dial|call)\s+1930\b{SENT}|\breport\s+(?:it\s+)?(?:at|on)\s+cybercrime\.gov\.in{SENT}"
     rf"|(?:धोखाधड़ी|फर्जी|फ़र्ज़ी)\s*(?:वाले)?\s*(?:मैसेज|संदेश|कॉल)\W+(?:\S+\W+){{0,3}}सावधान{SENT}|सावधान\s*रहें{SENT}"
     rf"|(?<![^\n.!?।]){SENT}\b(?:public\s+)?awareness\s+(?:message|alert|advisory){SENT}"
@@ -476,7 +478,7 @@ _PROTECTIVE = re.compile(
 )
 
 
-_NEGATION_AFTER = re.compile(r"^\W{0,3}(?:\S+\W+){0,1}(?:न\s*करें|मत\s*करें|ना\s*करें|na\s+kare|mat\s+kare|mat\s+karo|nahi)")
+_NEGATION_AFTER = re.compile(r"^\W{0,3}(?:\S+\W+){0,1}(?:न\s*करें|मत\s*करें|ना\s*करें|na\s+kare|mat\s+kare|mat\s+karo|nahi(?!\s+to\b))")
 
 
 def _negated(text: str, start: int, end: int | None = None) -> bool:
