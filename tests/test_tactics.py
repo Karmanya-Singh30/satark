@@ -92,6 +92,10 @@ def test_ordinary_bank_messages_are_not_job_scams(message):
 
 # Cases found by the review of the fake-job rule
 @pytest.mark.parametrize("message", [
+    "Job ke liye aapko apna bank details bhejna hoga.",
+    "आपका चयन हो गया है। आपको अपना बैंक खाता नंबर भेजना होगा।",
+    "आपका चयन हो गया है। अपना बैंक खाता नंबर भेज दीजिये।",
+    "You are hired. Share your bank details on WhatsApp, the HR portal is down.",
     "Job confirm. Apna bank details bhejiye nahi to offer cancel.",
     "आपका चयन हो गया है। अपने बैंक की जानकारी भेजें।",
     "Job confirmed. Provide us with your bank details.",
@@ -102,6 +106,7 @@ def test_reworded_fake_job_bank_requests_are_flagged(message):
 
 
 @pytest.mark.parametrize("message", [
+    "Please don’t share your bank details with any recruiter.",
     "नौकरी के नाम पर अपना बैंक खाता नंबर किसी को नहीं बताएं।",
     "एचआर: आपका वेतन आपके बैंक खाते में भेज दिया गया है।",
     "HR: aapki salary aapke account number 1234 me bhej di hai",
@@ -113,3 +118,7 @@ def test_reworded_fake_job_bank_requests_are_flagged(message):
 ])
 def test_hiring_messages_without_a_request_are_not_flagged(message):
     assert "job_bank_details" not in [e.code for e in Checker().check(message).evidence]
+
+def test_not_needing_documents_does_not_hide_an_otp_request():
+    r = Checker().check("You don't need to send any documents, just share the OTP you received.")
+    assert "credential_request" in [e.code for e in r.evidence]

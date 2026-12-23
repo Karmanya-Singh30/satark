@@ -47,10 +47,10 @@ class Protective:
 
 # Words that, just before a credential word, mean the message is warning you.
 _NEGATION = re.compile(
-    r"(?<!\S)(?:do\s*not|don'?t|dont|never|not\s+to|must\s+not|should\s+not|avoid|na|mat|nahi|kabhi\s+(?:bhi\s+)?(?:na|mat)|"
+    r"(?<!\S)(?:do\s*not|don['’]?t|dont|never|not\s+to|must\s+not|should\s+not|avoid|na|mat|nahi|kabhi\s+(?:bhi\s+)?(?:na|mat)|"
     r"नहीं|न|मत)\s+(?:ever\s+|please\s+|kabhi\s+|bhi\s+)?$"
 )
-_NEGATION_INSIDE = re.compile(r"(?:\bdo\s*not\b|\bdon'?t\b|\bnever\b|\bmat\b|\bnahi\b|\bna\b|(?<!\S)न(?!\S)|मत)")
+_NEGATION_INSIDE = re.compile(r"(?:\bdo\s*not\b|\bdon['’]?t\b|\bnever\b|\bmat\b|\bnahi\b|\bna\b|(?<!\S)न(?!\S)|मत)")
 
 O = r"(?:otp|one\s*time\s*(?:password|code|pin)|o\.t\.p|verification\s+code|security\s+code|sms\s+code|\d[\s\-]*digit\s+code|ओटीपी)"
 CRED = rf"(?:{O}|upi\s*pin|m-?pin|atm\s*pin|\bpin\b|secret\s+(?:number|code)|\d\s*digit\s+pin|cvv|password|passcode|card\s*(?:number|no|details)|expiry|net\s*banking\s*(?:id|password|details)|पिन|पासवर्ड)"
@@ -213,11 +213,11 @@ TACTICS: list[Tactic] = [
         "कंपनियाँ बैंक की जानकारी नौकरी शुरू होने के बाद अपने पोर्टल या दफ़्तर में लेती हैं। कुछ भी भेजने से पहले कंपनी को उसकी आधिकारिक वेबसाइट पर जाँचें।",
         [
             # English: the verb must sit next to "your", so "we will send Rs 500 to your account" is not a request
-            rf"\b(?:share|send|provide|submit|give|forward|reply\s+with|need|require)\s+(?:(?:us|me)\s+(?:with\s+)?)?(?:(?:your|ur)\s+(?:(?!to\b)[^\s.!?]+\s+){{0,4}}?{BANK}|bank\s+(?:account\s+)?details)(?![^.!?\n]{{0,40}}\b(?:employee|hr|payroll)\s+portal\b)",
+            rf"(?<!need to )\b(?:share|send|provide|submit|give|forward|reply\s+with|need|require)\s+(?:(?:us|me)\s+(?:with\s+)?)?(?:(?:your|ur)\s+(?:(?!to\b)[^\s.!?]+\s+){{0,4}}?{BANK}|bank\s+(?:account\s+)?details)(?!\w*(?:\s+(?:account|details?|numbers?|info\w*))*\s*(?:on|in|through|via)\s+(?:the|our)\s+(?:employee|hr|payroll)\s+portal\b)",
             # Hinglish: "apna bank details ... bhejiye" (imperatives only: "bhej di hai" means already sent)
-            rf"\b(?:apn[aei]|aapk[aei])\s+(?:[^\s.!?]+\s+){{0,4}}?{BANK}(?:\s+(?!(?:mat|na|nahi)\b)[^\s.!?]+){{0,5}}?\s+(?:bhej(?:o|e|iye|en|ein|\s*(?:do|de|den|dijiye))\b|bata(?:o|iye|ye|en|ein|\s*(?:do|dijiye|den))\b|(?:share|send)\s*(?:kare|karo|karein|karen|kijiye|kar\s*do)\b|de\s*do\b|dijiye\b)",
+            rf"\b(?:apn[aei]|aapk[aei])\s+(?:[^\s.!?]+\s+){{0,4}}?{BANK}(?:\s+(?!(?:mat|na|nahi)\b)[^\s.!?]+){{0,5}}?\s+(?:bhej(?:o|e|iye|en|ein|\s*(?:do|de|den|dijiye)|na\s+(?:hoga|padega|hai))\b|bata(?:o|iye|ye|en|ein|\s*(?:do|dijiye|den))\b|(?:share|send)\s*(?:kare|karo|karein|karen|kijiye|kar\s*do)\b|de\s*do\b|dijiye\b)",
             # Hindi
-            r"(?:बैंक\s+(?:(?:खाता|खाते|अकाउंट)\s+)?(?:(?:की|का)\s+)?(?:खाता|खाते|अकाउंट|डिटेल|विवरण|जानकारी|नंबर)|खाता\s+(?:नंबर|संख्या|विवरण)|अकाउंट\s+नंबर)[^\s.!?।]*(?:\s+(?!(?:नहीं|ना|मत|न)(?!\S))[^\s.!?।]+){0,6}?\s+(?:भेजें|भेजिए|भेजिये|भेजो|भेज\s+(?:दें|दीजिए|दो)|बताएं|बताएँ|बताइए|बताओ|दें|दीजिए|साझा\s+करें|शेयर\s+करें)",
+            r"(?:बैंक\s+(?:(?:खाता|खाते|अकाउंट)\s+)?(?:(?:की|का)\s+)?(?:खाता|खाते|अकाउंट|डिटेल|विवरण|जानकारी|नंबर)|खाता\s+(?:नंबर|संख्या|विवरण)|अकाउंट\s+नंबर)[^\s.!?।]*(?:\s+(?!(?:नहीं|ना|मत|न)(?!\S))[^\s.!?।]+){0,6}?\s+(?:भेजें|भेजिए|भेजिये|भेजो|भेज\s+(?:दें|दीजिए|दीजिये|दो)|भेजना\s+(?:होगा|पड़ेगा|है)|बताएं|बताएँ|बताइए|बताओ|दें|दीजिए|दीजिये|साझा\s+करें|शेयर\s+करें)",
         ],
         negatable=True,
         # only in a message about being hired: friends, landlords and payroll teams ask for account numbers too
@@ -298,9 +298,9 @@ TACTICS: list[Tactic] = [
         "Being told not to tell family or the bank, or not to hang up, is how scammers stop anyone from warning you.",
         "परिवार या बैंक को न बताने, या फ़ोन न काटने को कहना इसलिए होता है ताकि कोई आपको सावधान न कर सके।",
         [
-            r"\b(?:do\s*not|don'?t|dont|never)\s+(?:tell|inform|share\s+this\s+with|discuss\s+(?:this\s+)?with)\s+(?:anyone|anybody|your\s+family|family|friends|the\s+bank|bank|police|others)",
-            r"\b(?:keep\s+(?:this|it)\s+(?:confidential|secret)|strictly\s+confidential|national\s+secret|kisi\s+ko\s+(?:mat|na|nahi)\s+bata\w*|(?:papa|mummy|mom|dad|ghar\s+(?:pe|par|mein)|family|bank)\s+(?:ko|walo\s+ko)\s+(?:mat|na|nahi)\s+bata\w*|(?:don'?t|dont|do\s+not)\s+tell\s+(?:mom|dad|papa|mummy|anyone\s+at\s+home))",
-            r"\b(?:do\s*not|don'?t|dont)\s+(?:disconnect|cut|end)\s+(?:the\s+)?(?:call|video\s+call)|stay\s+on\s+(?:the\s+)?(?:video\s+)?call|keep\s+(?:your\s+)?camera\s+on",
+            r"\b(?:do\s*not|don['’]?t|dont|never)\s+(?:tell|inform|share\s+this\s+with|discuss\s+(?:this\s+)?with)\s+(?:anyone|anybody|your\s+family|family|friends|the\s+bank|bank|police|others)",
+            r"\b(?:keep\s+(?:this|it)\s+(?:confidential|secret)|strictly\s+confidential|national\s+secret|kisi\s+ko\s+(?:mat|na|nahi)\s+bata\w*|(?:papa|mummy|mom|dad|ghar\s+(?:pe|par|mein)|family|bank)\s+(?:ko|walo\s+ko)\s+(?:mat|na|nahi)\s+bata\w*|(?:don['’]?t|dont|do\s+not)\s+tell\s+(?:mom|dad|papa|mummy|anyone\s+at\s+home))",
+            r"\b(?:do\s*not|don['’]?t|dont)\s+(?:disconnect|cut|end)\s+(?:the\s+)?(?:call|video\s+call)|stay\s+on\s+(?:the\s+)?(?:video\s+)?call|keep\s+(?:your\s+)?camera\s+on",
             r"(?:किसी\s*को\s*(?:न|मत)\s*बता|गोपनीय\s*रख|कॉल\s*(?:न|मत)\s*काट)",
             r"\b(?:phone|call|video\s+call)\s+(?:mat|na|nahi)\s+(?:kaat|kat|kaatna|katna|kaatiye|kaato|kato|band\s+kar)\w*",
         ],
@@ -454,7 +454,7 @@ BY_CODE = {t.code: t for t in TACTICS}
 SENT = r"(?:etc\.|e\.g\.|i\.e\.|[^.!?\n।])*"  # rest of the sentence
 
 _PROTECTIVE = re.compile(
-    rf"(?:never|do\s*not|don'?t|not)\s+(?:\w+\s+){{0,3}}(?:share|disclose|tell|give)\s+(?:\w+\s+){{0,3}}{CRED}"
+    rf"(?:never|do\s*not|don['’]?t|not)\s+(?:\w+\s+){{0,3}}(?:share|disclose|tell|give)\s+(?:\w+\s+){{0,3}}{CRED}"
     rf"|{CRED}\W+(?:\w+\W+){{0,3}}(?:with\s+)?(?:anyone|no\s*one|kisi\s+ko\s+(?:na|mat))"
     rf"|(?<!\w)(?:bank|we|\w+)\s+(?:will\s+)?never\s+(?:asks?|calls?|sends?){SENT}"
     rf"|\bbeware\s+of\s+(?:\w+\s+){{0,2}}(?:fake|fraud|fraudulent|scam|phishing){SENT}"
@@ -462,10 +462,9 @@ _PROTECTIVE = re.compile(
     rf"|\bnever\s+asks?\s+(?:you\s+)?(?:to|for)\b{SENT}"
     rf"|\b(?:police|bank|banks|government|rbi|cbi|courts?|officers?|agency|agencies)(?:\s+or\s+(?:any\s+)?\w+(?:\s+\w+)?)?\s+(?:will\s+|do\s+|does\s+)?(?:never|not)\s+(?:conducts?|arrests?|demands?|calls?|asks?|requests?)\b{SENT}"
     rf"|\bthere\s+is\s+no\s+(?:such\s+thing\s+as\s+)?(?:a\s+)?digital\s+arrest{SENT}"
-    rf"|(?:^|(?<=[.!?\n:]))\s*(?:never|don'?t|do\s+not)\s+(?:respond|reply|click|pay|share|open|download|call\s+back|give|disclose|believe|trust)\b{SENT}"
+    rf"|(?:^|(?<=[.!?\n:]))\s*(?:never|don['’]?t|do\s+not)\s+(?:respond|reply|click|pay|share|open|download|call\s+back|give|disclose|believe|trust)\b{SENT}"
     rf"|\b(?:rbi|government|governor|bank|banks)\b[^.!?\n।]{{0,40}}\bnever\s+(?:sends?|asks?|calls?)\b{SENT}"
     rf"|\b(?:fraudsters?|scammers?)\b[^.!?\n]{{0,40}}\bask\w*\b[^.!?\n]{{0,30}}\bbank\s+(?:account\s+)?details"
-    rf"|\b(?:don'?t|do\s+not)\s+need\s+to\s+(?:share|send|provide)\b{SENT}"
     rf"|\b(?:dial|call)\s+1930\b{SENT}|\breport\s+(?:it\s+)?(?:at|on)\s+cybercrime\.gov\.in{SENT}"
     rf"|(?:धोखाधड़ी|फर्जी|फ़र्ज़ी)\s*(?:वाले)?\s*(?:मैसेज|संदेश|कॉल)\W+(?:\S+\W+){{0,3}}सावधान{SENT}|सावधान\s*रहें{SENT}"
     rf"|(?<![^\n.!?।]){SENT}\b(?:public\s+)?awareness\s+(?:message|alert|advisory){SENT}"
@@ -473,7 +472,7 @@ _PROTECTIVE = re.compile(
     rf"|(?<![^\n.!?।]){SENT}\b(?:share|give|tell|show)\s+(?:the\s+|this\s+|your\s+)?(?:otp|it|code|pin)\b(?:\s+\d{{4,6}})?\s+(?:only\s+)?(?:with|to)\s+(?:the\s+|your\s+)?(?:driver|captain|rider|cab\s+driver|delivery\s+(?:agent|partner|executive|associate|boy|person)|courier\s+(?:agent|partner))\b\W+(?:\w+\W+){{0,4}}(?:start(?:ing)?\s+(?:the\s+|your\s+)?(?:ride|trip)|(?:only\s+)?(?:at|on)\s+(?:the\s+(?:time\s+of\s+)?)?(?:pick[\s\-]?up|arrival|delivery)|on\s+delivery|when\s+(?:the\s+|your\s+|he\s+|she\s+|they\s+)?(?:order|package|parcel|arrives?|delivers?)|to\s+(?:receive|collect|complete)\s+(?:the\s+|your\s+)?(?:order|package|parcel|delivery))\w*{SENT}"
     rf"|\bno\s+(?:police\s+)?(?:officer|official|bank|agency|government\s+agency|police(?:man)?)\s+(?:will\s+)?(?:ever\s+)?(?:ask|call|demand|arrest|do)\w*{SENT}"
     rf"|(?<![^\n.!?।:]){SENT}\b(?:digital\s+arrest|this|such\s+(?:calls?|messages?))\s+(?:is|are)\s+(?:a\s+)?(?:scam|fraud|fake)\b{SENT}"
-    rf"|\b(?:cbi|police|ed|customs|rbi|courts?)(?:\s+or\s+(?:the\s+)?\w+)?\s+(?:will\s+)?(?:never|do\s+not|don'?t)\s+(?:do|conduct|make|carry\s+out)\s+(?:a\s+|any\s+)?(?:digital\s+)?arrests?{SENT}",
+    rf"|\b(?:cbi|police|ed|customs|rbi|courts?)(?:\s+or\s+(?:the\s+)?\w+)?\s+(?:will\s+)?(?:never|do\s+not|don['’]?t)\s+(?:do|conduct|make|carry\s+out)\s+(?:a\s+|any\s+)?(?:digital\s+)?arrests?{SENT}",
     re.I,
 )
 
