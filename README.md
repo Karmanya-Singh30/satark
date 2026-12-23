@@ -4,6 +4,8 @@
 
 **Try it:** https://satark-eas5.onrender.com (free host, so the first load can take about a minute; what you paste or upload is sent to that server).
 
+**Watch the demo (2 min):** https://youtu.be/YMGznOjuSmg
+
 ![Satark flagging a fake electricity bill SMS, with the risky phrases highlighted](docs/screenshot.png)
 
 *Satark* (सतर्क) means "alert" in Hindi.

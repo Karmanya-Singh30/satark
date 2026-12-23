@@ -1,6 +1,6 @@
 # Devpost submission text
 
-Paste each part into the matching Devpost field. Replace the link marked TODO.
+Paste each part into the matching Devpost field.
 
 ---
 
@@ -19,7 +19,7 @@ AI + Cybersecurity
 ## Links
 
 - Code: https://github.com/Karmanya-Singh30/satark
-- Demo video: TODO (YouTube link)
+- Demo video: https://youtu.be/YMGznOjuSmg
 - Try it: https://satark-eas5.onrender.com (rules and text model; the optional local AI is off on the hosted copy)
 - The free host sleeps: the first load can take about a minute. Pasted text is quick; the first screenshot can take about 30 seconds, later ones about 10. On the hosted copy, what you paste or upload is sent to that server.
 
