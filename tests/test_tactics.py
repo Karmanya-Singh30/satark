@@ -1,5 +1,6 @@
 import pytest
 
+from satark.engine import Checker
 from satark.normalize import fold
 from satark.tactics import find_tactics
 
@@ -59,3 +60,67 @@ def test_quotes_point_at_the_original_words():
     hit = next(h for h in hits if h.code == "account_threat")
     s, e = hit.spans[0]
     assert msg[s:e] == hit.quotes[0] and "acc0unt" in hit.quotes[0]
+
+
+@pytest.mark.parametrize("message", [
+    "Dear candidate, this is HR from TCS. Kindly share your bank details and PAN card to process your joining.",
+    "Your resume is shortlisted. Please send your bank account number and IFSC code to set up salary.",
+    "Congratulations! You are hired. Reply with your bank details to confirm your offer letter.",
+    "HR: Please share your bank details.",
+    "Aapka selection ho gaya hai, apna bank details aur PAN card bhejiye.",
+    "बधाई हो! आपका चयन हो गया है। कृपया अपना बैंक खाता नंबर और आधार भेजें।",
+])
+def test_fake_job_bank_details_is_flagged(message):
+    result = Checker(use_llm=False).check(message)
+    assert "job_bank_details" in [e.code for e in result.evidence]
+    assert result.level != "clear"
+
+
+@pytest.mark.parametrize("message", [
+    "Never share your bank details with anyone who offers you a job.",
+    "Salary credited to your bank account XX1234.",
+    "HR: update your bank details in the employee portal.",
+    "Send me your account number, I'll transfer the rent.",
+    "You are shortlisted, interview on Monday at 10 am.",
+    "Send your account number within 24 hr and I will pay you back.",
+    "Your refund for the job fee: we will send Rs 500 to your bank account number on file.",
+    "नौकरी के नाम पर किसी को अपना बैंक खाता नंबर न भेजें।",
+])
+def test_ordinary_bank_messages_are_not_job_scams(message):
+    assert "job_bank_details" not in [e.code for e in Checker(use_llm=False).check(message).evidence]
+
+
+# Cases found by the review of the fake-job rule
+@pytest.mark.parametrize("message", [
+    "Job ke liye aapko apna bank details bhejna hoga.",
+    "You are selected. You need to share your bank details to confirm your job.",
+    "Congratulations, you are hired. You will need to provide your bank account number today.",
+    "आपका चयन हो गया है। आपको अपना बैंक खाता नंबर भेजना होगा।",
+    "आपका चयन हो गया है। अपना बैंक खाता नंबर भेज दीजिये।",
+    "You are hired. Share your bank details on WhatsApp, the HR portal is down.",
+    "Job confirm. Apna bank details bhejiye nahi to offer cancel.",
+    "आपका चयन हो गया है। अपने बैंक की जानकारी भेजें।",
+    "Job confirmed. Provide us with your bank details.",
+    "You are appointed at Infosys. Share your bank details.",
+])
+def test_reworded_fake_job_bank_requests_are_flagged(message):
+    assert "job_bank_details" in [e.code for e in Checker(use_llm=False).check(message).evidence]
+
+
+@pytest.mark.parametrize("message", [
+    "Please don’t share your bank details with any recruiter.",
+    "नौकरी के नाम पर अपना बैंक खाता नंबर किसी को नहीं बताएं।",
+    "एचआर: आपका वेतन आपके बैंक खाते में भेज दिया गया है।",
+    "HR: aapki salary aapke account number 1234 me bhej di hai",
+    "HR: We will share your offer letter tomorrow. Bank details are collected after joining.",
+    "You don't need to share your bank details for this job.",
+    "Fraudsters posing as HR ask you to share your bank details.",
+    "Great job on the painting! Send me your account number, I'll pay today.",
+    "HR: Please submit your bank details on the employee portal by Friday.",
+])
+def test_hiring_messages_without_a_request_are_not_flagged(message):
+    assert "job_bank_details" not in [e.code for e in Checker(use_llm=False).check(message).evidence]
+
+def test_not_needing_documents_does_not_hide_an_otp_request():
+    r = Checker(use_llm=False).check("You don't need to send any documents, just share the OTP you received.")
+    assert "credential_request" in [e.code for e in r.evidence]

@@ -67,6 +67,7 @@ FAMILIES = [
     ("Fake government scheme", "नकली सरकारी योजना", lambda c: "govt_scheme" in c),
     ("Fake income tax refund", "नकली आयकर रिफंड", lambda c: "tax_refund" in c),
     ("Boss or friend gift-card scam", "बॉस या दोस्त के नाम पर गिफ्ट कार्ड ठगी", lambda c: "gift_card" in c),
+    ("Fake job offer", "नकली नौकरी का झाँसा", lambda c: "job_bank_details" in c),
     ("Lottery or prize scam", "लॉटरी या इनाम की ठगी", lambda c: "prize_bait" in c),
     ("Fake courier or customs message", "नकली कूरियर या कस्टम संदेश", lambda c: "courier" in c),
     ("Message written to fool AI checkers", "एआई जाँच को धोखा देने वाला संदेश", lambda c: "ai_manipulation" in c),
@@ -132,7 +133,8 @@ def _combine(weights: list[float]) -> float:
 HARD_REQUESTS = {"credential_request", "upi_receive_trick", "control_app", "payment_request", "refund_trick", "otp_relay",
                  "sextortion", "gift_card"}
 REQUESTS = {"credential_request", "kyc_update", "payment_request", "upi_receive_trick", "control_app", "click_bait",
-            "otp_relay", "sextortion", "govt_scheme", "tech_support", "fake_purchase", "gift_card", "tax_refund"}
+            "otp_relay", "sextortion", "govt_scheme", "tech_support", "fake_purchase", "gift_card", "tax_refund",
+            "job_bank_details"}
 _ADDRESSED = re.compile(
     r"\b(?:you|your|yours|u|ur|dear|sir|madam|customer|user|consumer|aap|aapka|aapke|aapki|aapko|"
     r"mom|mum|mummy|maa|dad|papa|didi|bhaiya|beta|uncle|aunty|"
@@ -193,6 +195,9 @@ def _actions(codes: set[str], level: str) -> tuple[list[str], list[str]]:
     if "electricity" in codes:
         en.append("Check your bill in your electricity board's official app or website.")
         hi.append("अपना बिल बिजली विभाग के आधिकारिक ऐप या वेबसाइट पर जाँचें।")
+    if "job_bank_details" in codes:
+        en.append("Call the company on the number from its official website before sending bank or ID details.")
+        hi.append("बैंक या पहचान की जानकारी भेजने से पहले कंपनी को उसकी आधिकारिक वेबसाइट वाले नंबर पर फ़ोन करें।")
     if {"account_threat", "credential_request", "kyc_update"} & codes:
         en.append("Check your account only through your bank's official app or the number on the back of your card.")
         hi.append("अपना खाता केवल बैंक के आधिकारिक ऐप या कार्ड के पीछे लिखे नंबर से जाँचें।")
