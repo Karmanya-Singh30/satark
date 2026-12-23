@@ -35,7 +35,7 @@ Answer with JSON only, in this shape:
  "tactics": [{"code": one of the allowed codes, "quote": exact words copied from the message}],
  "explanation": one or two plain English sentences for a non-technical reader}
 Allowed codes:
-""" + "\n".join(f"- {t.code}: {t.name}" for t in TACTICS) + """
+""" + "\n".join(f"- {t.code}: {t.name}" for t in TACTICS if t.code != "job_bank_details") + """
 Copy each quote exactly as it appears in the message, 2 to 12 words. If no tactic applies, return an empty list."""
 
 

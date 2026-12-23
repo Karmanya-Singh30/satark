@@ -54,6 +54,7 @@ _NEGATION_INSIDE = re.compile(r"(?:\bdo\s*not\b|\bdon'?t\b|\bnever\b|\bmat\b|\bn
 
 O = r"(?:otp|one\s*time\s*(?:password|code|pin)|o\.t\.p|verification\s+code|security\s+code|sms\s+code|\d[\s\-]*digit\s+code|ओटीपी)"
 CRED = rf"(?:{O}|upi\s*pin|m-?pin|atm\s*pin|\bpin\b|secret\s+(?:number|code)|\d\s*digit\s+pin|cvv|password|passcode|card\s*(?:number|no|details)|expiry|net\s*banking\s*(?:id|password|details)|पिन|पासवर्ड)"
+BANK = r"(?:bank\s+(?:account\s+)?(?:details?|information|info|number|no\b)|account\s+(?:number|details|no\b)|a/c\s+(?:number|no\b|details)|khata\s+(?:number|details?)|ifsc)"
 ACCOUNT = r"(?:documents?|account|a/c|acct|khata|card|sim|mobile\s*number|number|kyc|pan|aadhaa?r|yono|wallet|upi\s*id|connection|service|profile|net\s*banking|banking|supply|खाता|सिम|कार्ड|नंबर)"
 BLOCK = (r"(?:block(?:ed|ing)?|suspend(?:ed)?|deactivat(?:e|ed)|disconnect(?:ed)?|clos(?:e|ed)|freez(?:e|ed)|frozen|expir(?:e|ed|ing|y)|band|bandh|terminat(?:e|ed)|barred|"
          r"restrict(?:ed)?|bann?(?:ed)?|(?:put\s+)?(?:on\s+)?hold|paused?|stopped|switched\s+off|turned\s+off|cancel(?:l?ed)?|disabled|lapsed?|"
@@ -205,6 +206,22 @@ TACTICS: list[Tactic] = [
             r"(?:लॉटरी|इनाम|विजेता|बधाई\s*हो|केबीसी|लकी\s*ड्रॉ)",
             r"(?:योजना)\W+(?:\S+\W+){0,4}(?:भत्ता|राशि|रुपए|रुपये)",
         ],
+    ),
+    Tactic(
+        "job_bank_details", "Asks for bank details for a job offer", 0.5,
+        "Employers do take bank details, but after you have joined, through their own portal or office. Check the company on its official website before sending anything.",
+        "कंपनियाँ बैंक की जानकारी नौकरी शुरू होने के बाद अपने पोर्टल या दफ़्तर में लेती हैं। कुछ भी भेजने से पहले कंपनी को उसकी आधिकारिक वेबसाइट पर जाँचें।",
+        [
+            # English: the verb must sit next to "your", so "we will send Rs 500 to your account" is not a request
+            rf"\b(?:share|send|provide|submit|give|forward|reply\s+with|need|require)\s+(?:(?:us|me)\s+)?(?:(?:your|ur)\s+(?:(?!to\b)\S+\s+){{0,4}}?{BANK}|bank\s+(?:account\s+)?details)",
+            # Hinglish: "apna bank details ... bhejiye"
+            rf"\b(?:apn[aei]|aapk[aei])\s+(?:\S+\s+){{0,4}}?{BANK}(?:\s+\S+){{0,5}}?\s+(?:bhej\w*|bata\w*|share|send|de\s*do|dijiye)",
+            # Hindi
+            r"(?:बैंक\s+(?:खाता|खाते|अकाउंट|डिटेल|विवरण|जानकारी)|खाता\s+(?:नंबर|संख्या|विवरण)|अकाउंट\s+नंबर)\S*(?:\s+\S+){0,6}?\s+(?:भेज|बता|दें|दीजिए|साझा\s+करें|शेयर\s+करें)",
+        ],
+        negatable=True,
+        # only in a message about a job: friends and landlords ask for account numbers too
+        context=r"(?<!\d)(?<!\d )\bhr\b|\b(?:selected|selection|shortlisted|hired|hiring|recruit\w*|offer\s+letter|joining|resume|candidate|job|interview|vacancy|naukri)\b|नौकरी|चयन|भर्ती|इंटरव्यू|एचआर",
     ),
     Tactic(
         "task_job", "Offers easy money for online tasks", 0.5,
@@ -408,6 +425,7 @@ NAMES_HI = {
     'gift_card': 'गिफ्ट कार्ड खरीदकर कोड भेजने को कहता है',
     'tech_support': 'वायरस या हैक हुए खाते का झूठा डर',
     'fake_purchase': 'झूठा “ऑर्डर हुआ” संदेश, कॉल करने को कहता है',
+    'job_bank_details': 'नौकरी के नाम पर बैंक की जानकारी माँगता है',
     'otp_relay': 'आपके फ़ोन पर आया कोड माँगता है',
     'sextortion': 'निजी वीडियो या फ़ोटो फैलाने की धमकी',
     'govt_scheme': 'सरकारी योजना का पैसा देने के लिए फीस माँगता है',
